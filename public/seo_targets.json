@@ -32,6 +32,12 @@
       "seed": "cloud gpu"
     },
     {
+      "query": "h100 rental price",
+      "score": 1251,
+      "source": "google_us_autocomplete",
+      "seed": "h100 rental"
+    },
+    {
       "query": "gpu rental prices",
       "score": 1250,
       "source": "google_us_autocomplete",
@@ -44,7 +50,7 @@
       "seed": "cloud gpu"
     },
     {
-      "query": "h100 rental price",
+      "query": "h100 rental price chart",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "h100 rental"
@@ -135,12 +141,6 @@
     },
     {
       "query": "h100 rental index",
-      "score": 651,
-      "source": "google_us_autocomplete",
-      "seed": "h100 rental"
-    },
-    {
-      "query": "h100 rental price chart",
       "score": 650,
       "source": "google_us_autocomplete",
       "seed": "h100 rental"

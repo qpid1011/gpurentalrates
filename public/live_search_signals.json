@@ -1,6 +1,6 @@
 {
   "site": "GPURentalRates.com",
-  "updated_at_utc": "2026-11-29 07:24 UTC",
+  "updated_at_utc": "2026-11-29 20:29 UTC",
   "iso_week": "2026-W48",
   "total_signals_collected": 94,
   "active_subpages_count": 8,
@@ -25,6 +25,12 @@
       "seed": "cloud gpu"
     },
     {
+      "query": "h100 rental price",
+      "score": 1251,
+      "source": "google_us_autocomplete",
+      "seed": "h100 rental"
+    },
+    {
       "query": "gpu rental prices",
       "score": 1250,
       "source": "google_us_autocomplete",
@@ -37,7 +43,7 @@
       "seed": "cloud gpu"
     },
     {
-      "query": "h100 rental price",
+      "query": "h100 rental price chart",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "h100 rental"
@@ -128,12 +134,6 @@
     },
     {
       "query": "h100 rental index",
-      "score": 651,
-      "source": "google_us_autocomplete",
-      "seed": "h100 rental"
-    },
-    {
-      "query": "h100 rental price chart",
       "score": 650,
       "source": "google_us_autocomplete",
       "seed": "h100 rental"
