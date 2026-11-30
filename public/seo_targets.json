@@ -32,12 +32,6 @@
       "seed": "cloud gpu"
     },
     {
-      "query": "h100 rental price",
-      "score": 1251,
-      "source": "google_us_autocomplete",
-      "seed": "h100 rental"
-    },
-    {
       "query": "gpu rental prices",
       "score": 1250,
       "source": "google_us_autocomplete",
@@ -50,7 +44,7 @@
       "seed": "cloud gpu"
     },
     {
-      "query": "h100 rental price chart",
+      "query": "h100 rental price",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "h100 rental"
@@ -141,6 +135,12 @@
     },
     {
       "query": "h100 rental index",
+      "score": 651,
+      "source": "google_us_autocomplete",
+      "seed": "h100 rental"
+    },
+    {
+      "query": "h100 rental price chart",
       "score": 650,
       "source": "google_us_autocomplete",
       "seed": "h100 rental"
@@ -263,6 +263,18 @@
       "default_hours": 72,
       "ref_label": "Managed Cloud Workstation 48GB GPU Benchmark",
       "interconnect_faq": "RTX A6000 (48 GB Ampere) and RTX 6000 Ada (48 GB Ada Lovelace) provide generous 48 GB VRAM per PCIe slot\u2014ideal for 32B\u201370B quantized vLLM/Ollama serving, LoRA fine-tuning, and Diffusion pipelines that exceed 24 GB consumer cards without paying H100 SXM5 rates."
+    },
+    {
+      "slug": "rtx-4090-rental-rates",
+      "gpu_keys": [
+        "RTX4090"
+      ],
+      "target_query": "NVIDIA RTX 4090 24GB Cloud GPU Rental Rates & Hourly Cost",
+      "short_label": "NVIDIA RTX 4090 24GB",
+      "default_gpu_count": 2,
+      "default_hours": 40,
+      "ref_label": "On-Demand Prosumer Cloud GPU Benchmark",
+      "interconnect_faq": "RTX 4090 (24 GB GDDR6X, 1.01 TB/s) delivers top price-performance per dollar for 7B\u201314B LLM inference, ComfyUI/Flux image-video generation, Whisper transcription, and CI evaluation jobs that fit inside 24 GB VRAM."
     }
   ],
   "auto_promotions": [
@@ -283,6 +295,15 @@
       "trigger_score": 601,
       "trigger_source": "google_us_autocomplete",
       "live_offers_verified": 34
+    },
+    {
+      "slug": "rtx-4090-rental-rates",
+      "iso_week": "2026-W49",
+      "promoted_at_utc": "2026-11-30 08:19 UTC",
+      "trigger_query": "rtx 4090 cloud gpu",
+      "trigger_score": 1250,
+      "trigger_source": "google_us_autocomplete",
+      "live_offers_verified": 7
     }
   ]
 }
