@@ -20,7 +20,7 @@
       "seed": "cloud gpu"
     },
     {
-      "query": "gpu rental rates",
+      "query": "gpu rental prices",
       "score": 1251,
       "source": "google_us_autocomplete",
       "seed": "gpu rental"
@@ -32,7 +32,7 @@
       "seed": "cloud gpu"
     },
     {
-      "query": "gpu rental prices",
+      "query": "gpu rental rates",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "gpu rental"
@@ -92,28 +92,28 @@
       "seed": "rtx 6000 ada"
     },
     {
+      "query": "a100 rental price over time",
+      "score": 1050,
+      "source": "google_us_autocomplete",
+      "seed": "a100 rental"
+    },
+    {
       "query": "gpu rental price tracker",
-      "score": 1000,
+      "score": 950,
       "source": "google_us_autocomplete",
       "seed": "gpu rental"
+    },
+    {
+      "query": "h200 rental price index",
+      "score": 950,
+      "source": "google_us_autocomplete",
+      "seed": "h200 rental"
     },
     {
       "query": "rtx 6000 ada generation",
       "score": 900,
       "source": "google_us_autocomplete",
       "seed": "rtx 6000 ada"
-    },
-    {
-      "query": "a100 rental price over time",
-      "score": 900,
-      "source": "google_us_autocomplete",
-      "seed": "a100 rental"
-    },
-    {
-      "query": "h200 rental price index",
-      "score": 801,
-      "source": "google_us_autocomplete",
-      "seed": "h200 rental"
     },
     {
       "query": "h200 rental price chart",
@@ -123,24 +123,24 @@
     },
     {
       "query": "l40s gpu memory",
-      "score": 701,
-      "source": "google_us_autocomplete",
-      "seed": "l40s gpu"
-    },
-    {
-      "query": "l40s gpu vs a100",
       "score": 700,
       "source": "google_us_autocomplete",
       "seed": "l40s gpu"
     },
     {
-      "query": "h100 rental index",
+      "query": "h100 rental price chart",
       "score": 651,
       "source": "google_us_autocomplete",
       "seed": "h100 rental"
     },
     {
-      "query": "h100 rental price chart",
+      "query": "cloud gpu gaming",
+      "score": 650,
+      "source": "google_us_autocomplete",
+      "seed": "cloud gpu"
+    },
+    {
+      "query": "h100 rental index",
       "score": 650,
       "source": "google_us_autocomplete",
       "seed": "h100 rental"
@@ -152,14 +152,14 @@
       "seed": "l40s gpu"
     },
     {
-      "query": "cloud gpu services",
-      "score": 603,
-      "source": "google_us_autocomplete",
-      "seed": "cloud gpu"
-    },
-    {
       "query": "l40s gpu vs h100",
       "score": 603,
+      "source": "google_us_autocomplete",
+      "seed": "l40s gpu"
+    },
+    {
+      "query": "l40s gpu vs 5090",
+      "score": 602,
       "source": "google_us_autocomplete",
       "seed": "l40s gpu"
     }
