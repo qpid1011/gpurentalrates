@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Closed-Loop Programmatic SEO Subpage Builder & Historical Trend Engine (v5.0)."""
+"""Closed-Loop Programmatic SEO Subpage Builder & Historical Trend Engine (v5.5)."""
 from __future__ import annotations
 
 import argparse
@@ -8,8 +8,14 @@ import html
 import json
 from pathlib import Path
 import re
+import sys
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+from gsc_autopilot import ensure_root_favicon  # noqa: E402
+
+ROOT_DIR = SCRIPTS_DIR.parent
 PUBLIC_DIR = ROOT_DIR / "public"
 RATES_PATH, TARGETS_PATH, HISTORY_DIR = PUBLIC_DIR / "gpu_rates.json", PUBLIC_DIR / "seo_targets.json", PUBLIC_DIR / "history"
 INDEX_PATH, SITEMAP_PATH, WATCHLIST_PATH = PUBLIC_DIR / "index.html", PUBLIC_DIR / "sitemap.xml", PUBLIC_DIR / "seo_Watchlist_candidates.json"
@@ -96,12 +102,36 @@ def _fmt_delta_badge(tr: dict[str, float], days: int) -> tuple[str, str]:
     return f'<span class="badge b-flat">Stable 0.0% ({days}d)</span>', f"Floor & Median 0.0% ({days}d)"
 
 
+def _norm_gpu_keys(page: dict[str, object]) -> list[str]:
+    out: list[str] = []
+    for k in page.get("gpu_keys") or []:
+        nk = _norm_key(str(k).strip())
+        if nk and nk not in out:
+            out.append(nk)
+    return out
+
+
+def _norm_prov_tokens(page: dict[str, object]) -> list[str]:
+    return [str(p).strip().lower() for p in (page.get("provider_names") or []) if str(p).strip()]
+
+
 def _collect_offers(all_offers: list[dict[str, object]], sums_map: dict[str, dict[str, object]], page: dict[str, object]) -> list[dict[str, object]]:
-    target_set = {_norm_key(str(k)) for k in (page.get("gpu_keys") or [])}
-    rows = [dict(r) for r in all_offers if str(r.get("gpu_key")) in target_set]
+    norm_list = _norm_gpu_keys(page)
+    target_set = set(norm_list)
+    prov_tokens = _norm_prov_tokens(page)
+    rows: list[dict[str, object]] = []
+    for r in all_offers:
+        if target_set and str(r.get("gpu_key")) not in target_set:
+            continue
+        if prov_tokens:
+            pname = str(r.get("provider_name") or "").lower()
+            if r.get("is_reference") or not any(pt in pname for pt in prov_tokens):
+                continue
+        if target_set or prov_tokens:
+            rows.append(dict(r))
     rows.sort(key=lambda r: (bool(r.get("is_reference")), float(r.get("price_per_gpu_hr_usd") or 0.0), int(r.get("num_gpus") or 1)))
     if not any(r.get("is_reference") for r in rows):
-        pkey = _norm_key(str((page.get("gpu_keys") or ["H100"])[0]))
+        pkey = norm_list[0] if norm_list else (_norm_key(str(rows[0].get("gpu_key") or "H100")) if rows else "H100")
         gsum = sums_map.get(pkey) or {}
         ref_hr, vram = float(gsum.get("reference_cloud_usd") or 8.80), int(gsum.get("vram_gb") or 80)
         rows.append({
@@ -113,6 +143,45 @@ def _collect_offers(all_offers: list[dict[str, object]], sums_map: dict[str, dic
             "in_stock": True, "live_regions": ["US / EU Public List"], "is_reference": True,
         })
     return rows
+
+
+def _page_card_stats(page: dict[str, object], all_offers: list[dict[str, object]], sums_map: dict[str, dict[str, object]]) -> tuple[str, float, float, int]:
+    rows = _collect_offers(all_offers, sums_map, page)
+    norm_list = _norm_gpu_keys(page)
+    if norm_list and not _norm_prov_tokens(page):
+        pkey = norm_list[0]
+        gsum = sums_map.get(pkey) or {}
+        return pkey, float(gsum.get("lowest_per_gpu_usd") or 0.0), float(gsum.get("median_per_gpu_usd") or 0.0), len(rows)
+    cloud_rows = [r for r in rows if not r.get("is_reference")]
+    pkey = norm_list[0] if norm_list else (_norm_key(str(cloud_rows[0].get("gpu_key") or "H100")) if cloud_rows else "H100")
+    prices = sorted(float(r["price_per_gpu_hr_usd"]) for r in cloud_rows)
+    low = prices[0] if prices else float((sums_map.get(pkey) or {}).get("lowest_per_gpu_usd") or 0.0)
+    med = prices[len(prices) // 2] if prices else low
+    return pkey, low, med, len(rows)
+
+
+def _resolve_keywords(page: dict[str, object], targets_cfg: dict[str, object]) -> list[str]:
+    slug, q_target, short_lbl = str(page["slug"]), str(page["target_query"]).lower(), str(page["short_label"]).lower()
+    base_kw = [q_target, f"{short_lbl} rental price", "cloud gpu hourly rate"]
+    by_slug = targets_cfg.get("queries_by_slug")
+    slug_qs = list((by_slug.get(slug) if isinstance(by_slug, dict) else None) or [])
+    extra: list[str] = []
+    for raw_q in slug_qs:
+        qs = str(raw_q).strip().lower()
+        if qs and qs not in extra and qs not in base_kw:
+            extra.append(qs)
+        if len(extra) >= 5:
+            return base_kw + extra
+    stop = {"gpu", "cloud", "rental", "rates", "rate", "pricing", "price", "vs", "nvidia", "sh", "ai", "cost"}
+    toks = {t for t in re.split(r"[^a-z0-9]+", f"{slug} {short_lbl}") if len(t) >= 2 and t not in stop}
+    toks.update(_norm_prov_tokens(page))
+    for item in targets_cfg.get("observed_gsc_queries") or []:
+        qs = str(item.get("query") if isinstance(item, dict) else item).strip().lower()
+        if qs and qs not in extra and qs not in base_kw and any(tok in qs for tok in toks):
+            extra.append(qs)
+            if len(extra) >= 5:
+                break
+    return base_kw + extra
 
 
 def _render_offer_rows(rows: list[dict[str, object]]) -> str:
@@ -138,13 +207,15 @@ def _render_offer_rows(rows: list[dict[str, object]]) -> str:
 def _inject_homepage_hub(pages: list[dict[str, object]], sums_map: dict[str, dict[str, object]], trends: dict[str, object], all_offers: list[dict[str, object]]) -> None:
     days, earliest, latest = int(trends["days"]), _esc(trends["earliest_date"]), _esc(trends["latest_date"])
     by_gpu = dict(trends.get("by_gpu") or {})
-    cards = [
-        f'<a class="hub-card" href="/{_esc(p["slug"])}/"><div class="hub-card-top"><span>{_esc(p["short_label"])}</span><span>→</span></div>'
-        f'<div class="hub-card-mid">From ${float((sums_map.get(_norm_key(str(p["gpu_keys"][0]))) or {}).get("lowest_per_gpu_usd") or 0.0):.2f}/h · '
-        f'<span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">Med ${float((sums_map.get(_norm_key(str(p["gpu_keys"][0]))) or {}).get("median_per_gpu_usd") or 0.0):.2f}/h</span></div>'
-        f'<div class="hub-card-bot">{_fmt_delta_badge(by_gpu.get(_norm_key(str(p["gpu_keys"][0]))) or {}, days)[0]}<span>{len(_collect_offers(all_offers, sums_map, p))} offers</span></div></a>'
-        for p in pages
-    ]
+    cards: list[str] = []
+    for p in pages:
+        pkey, c_low, c_med, c_cnt = _page_card_stats(p, all_offers, sums_map)
+        cards.append(
+            f'<a class="hub-card" href="/{_esc(p["slug"])}/"><div class="hub-card-top"><span>{_esc(p["short_label"])}</span><span>→</span></div>'
+            f'<div class="hub-card-mid">From ${c_low:.2f}/h · '
+            f'<span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">Med ${c_med:.2f}/h</span></div>'
+            f'<div class="hub-card-bot">{_fmt_delta_badge(by_gpu.get(pkey) or {}, days)[0]}<span>{c_cnt} offers</span></div></a>'
+        )
     cards_str = "\n        ".join(cards)
     hub_block = (
         '<!-- SEO_HUB_START -->\n    <section class="seo-hub" aria-label="Historical GPU Price Trends and Deep-Dive Benchmarks">\n'
@@ -157,18 +228,35 @@ def _inject_homepage_hub(pages: list[dict[str, object]], sums_map: dict[str, dic
     INDEX_PATH.write_text(doc, encoding="utf-8")
 
 
-def _render_subpage(page: dict[str, object], pages: list[dict[str, object]], sums_map: dict[str, dict[str, object]], all_offers: list[dict[str, object]], trends: dict[str, object], updated_utc: str, iso_str: str) -> tuple[str, int]:
+def _render_subpage(page: dict[str, object], pages: list[dict[str, object]], sums_map: dict[str, dict[str, object]], all_offers: list[dict[str, object]], trends: dict[str, object], updated_utc: str, iso_str: str, targets_cfg: dict[str, object] | None = None) -> tuple[str, int]:
     slug, q_target, short_lbl, faq_ic = str(page["slug"]), str(page["target_query"]), str(page["short_label"]), str(page["interconnect_faq"])
     url = f"{SITE_URL}{slug}/"
-    norm_keys = [_norm_key(str(k)) for k in (page.get("gpu_keys") or [])]
-    pkey = norm_keys[0]
-    gsum = sums_map.get(pkey) or {}
     rows = _collect_offers(all_offers, sums_map, page)
     cloud_rows = [r for r in rows if not r.get("is_reference")]
+    norm_keys = _norm_gpu_keys(page)
+    is_prov_only = bool(_norm_prov_tokens(page)) and not norm_keys
+    if is_prov_only:
+        norm_keys = list(dict.fromkeys(_norm_key(str(r.get("gpu_key") or "")) for r in cloud_rows if _norm_key(str(r.get("gpu_key") or "")) in sums_map)) or ["H100"]
+        calc_gpus = []
+        for k in norm_keys:
+            if k in sums_map:
+                g_copy = dict(sums_map[k])
+                kp = [float(r["price_per_gpu_hr_usd"]) for r in cloud_rows if _norm_key(str(r.get("gpu_key") or "")) == k]
+                if kp:
+                    g_copy["lowest_per_gpu_usd"] = min(kp)
+                calc_gpus.append(g_copy)
+    else:
+        norm_keys = norm_keys or ["H100"]
+        calc_gpus = [sums_map[k] for k in norm_keys if k in sums_map]
+    pkey = norm_keys[0]
+    gsum = sums_map.get(pkey) or {}
     in_stock_cnt = sum(1 for r in cloud_rows if r.get("in_stock"))
-    low = min((float(r["price_per_gpu_hr_usd"]) for r in cloud_rows), default=float(gsum.get("lowest_per_gpu_usd") or 0.0))
-    med, ref_usd = float(gsum.get("median_per_gpu_usd") or low), float(gsum.get("reference_cloud_usd") or round(low * 2.8, 2))
-    sav_pct, def_cnt, def_hrs = int(gsum.get("max_savings_pct") or 64), int(page.get("default_gpu_count") or 8), int(page.get("default_hours") or 72)
+    prices = sorted(float(r["price_per_gpu_hr_usd"]) for r in cloud_rows)
+    low = prices[0] if prices else float(gsum.get("lowest_per_gpu_usd") or 0.0)
+    med = (prices[len(prices) // 2] if prices else low) if is_prov_only else float(gsum.get("median_per_gpu_usd") or low)
+    ref_usd = float(gsum.get("reference_cloud_usd") or round(low * 2.8, 2))
+    sav_pct = (max(0, round(((ref_usd - low) / ref_usd) * 100)) if ref_usd > 0 else 64) if is_prov_only else int(gsum.get("max_savings_pct") or 64)
+    def_cnt, def_hrs = int(page.get("default_gpu_count") or 8), int(page.get("default_hours") or 72)
     days, earliest, latest = int(trends["days"]), str(trends["earliest_date"]), str(trends["latest_date"])
     tr = dict((trends.get("by_gpu") or {}).get(pkey) or {})
     badge_html, delta_plain = _fmt_delta_badge(tr, days)
@@ -181,7 +269,7 @@ def _render_subpage(page: dict[str, object], pages: list[dict[str, object]], sum
     ld_graph = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "Dataset", "name": f"{q_target} — Live Multi-Cloud Price & Stock Dataset", "description": desc_txt, "url": url, "dateModified": iso_str, "keywords": [q_target.lower(), f"{short_lbl.lower()} rental price", "cloud gpu hourly rate"], "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_URL}gpu_rates.json"}},
+            {"@type": "Dataset", "name": f"{q_target} — Live Multi-Cloud Price & Stock Dataset", "description": desc_txt, "url": url, "dateModified": iso_str, "keywords": _resolve_keywords(page, targets_cfg or {}), "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_URL}gpu_rates.json"}},
             {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL}, {"@type": "ListItem", "position": 2, "name": short_lbl, "item": url}]},
             {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": f"What is the lowest {short_lbl} hourly cloud rental rate right now?", "acceptedAnswer": {"@type": "Answer", "text": f"Verified {short_lbl} cloud instances start at ${low:.2f}/GPU/hr (market median ${med:.2f}/GPU/hr) across {len(cloud_rows)} NeoCloud and Bare-Metal offers ({in_stock_cnt} in stock), saving up to {sav_pct}% vs ${ref_usd:.2f}/GPU/hr Hyperscaler list pricing."}},
@@ -190,12 +278,11 @@ def _render_subpage(page: dict[str, object], pages: list[dict[str, object]], sum
             ]},
         ],
     }
-    calc_gpus = [sums_map[k] for k in norm_keys if k in sums_map]
     gpu_opts = "".join(f'<option value="{_esc(g["gpu_key"])}" {"selected" if i == 0 else ""}>{_esc(g["gpu_label"])} — from ${float(g["lowest_per_gpu_usd"]):.2f}/h</option>' for i, g in enumerate(calc_gpus))
     cnt_opts = "".join(f'<option value="{n}" {"selected" if n == def_cnt else ""}>{n}× GPU{"s" if n > 1 else ""}</option>' for n in (1, 2, 4, 8))
     sib_cards = "\n        ".join(
         f'<a class="hub-card" href="/{_esc(sp["slug"])}/"><div style="font-size:0.82rem;font-weight:800;color:var(--accent);">{_esc(sp["short_label"])} →</div>'
-        f'<div style="font-size:0.94rem;font-weight:900;margin-top:3px;">From ${float((sums_map.get(_norm_key(str(sp["gpu_keys"][0]))) or {}).get("lowest_per_gpu_usd") or 0.0):.2f}/GPU/h</div></a>'
+        f'<div style="font-size:0.94rem;font-weight:900;margin-top:3px;">From ${_page_card_stats(sp, all_offers, sums_map)[1]:.2f}/GPU/h</div></a>'
         for sp in pages if sp["slug"] != slug
     )
     page_html = f"""<!DOCTYPE html>
@@ -291,9 +378,10 @@ def _ingest_gsc_queries(gsc_path: Path, targets_cfg: dict[str, object]) -> int:
 
 
 def build_all_seo_pages(gsc_queries_json: str | None = None) -> dict[str, object]:
+    ensure_root_favicon(PUBLIC_DIR, rgb=(3, 105, 161))
     rates = json.loads(RATES_PATH.read_text(encoding="utf-8"))
     targets_cfg = json.loads(TARGETS_PATH.read_text(encoding="utf-8"))
-    pages = list(targets_cfg.get("pages") or [])[: int(targets_cfg.get("max_total_pages") or 15)]
+    pages = list(targets_cfg.get("pages") or [])[: int(targets_cfg.get("max_total_pages") or 30)]
     epoch = int(rates.get("updated_epoch") or 0)
     dt = datetime.fromtimestamp(epoch, tz=timezone.utc) if epoch > 0 else datetime.now(timezone.utc)
     day_str, iso_str = dt.strftime("%Y-%m-%d"), dt.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -307,7 +395,7 @@ def build_all_seo_pages(gsc_queries_json: str | None = None) -> dict[str, object
     for p in pages:
         sub_dir = PUBLIC_DIR / str(p["slug"])
         sub_dir.mkdir(parents=True, exist_ok=True)
-        html_doc, row_cnt = _render_subpage(p, pages, sums_map, all_offers, trends, updated_utc, iso_str)
+        html_doc, row_cnt = _render_subpage(p, pages, sums_map, all_offers, trends, updated_utc, iso_str, targets_cfg=targets_cfg)
         (sub_dir / "index.html").write_text(html_doc, encoding="utf-8")
         built[str(p["slug"])] = row_cnt
 

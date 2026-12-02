@@ -25,6 +25,11 @@ jobs:
         with:
           python-version: "3.11"
       - name: Fetch live multi-cloud GPU prices, stock, SSR subpages & daily history snapshot
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
         run: |
           python3 scripts/sync_gpu_rates.py
           python3 scripts/discover_seo_queries.py
@@ -36,7 +41,7 @@ jobs:
           git config user.email "bot@gpurentalrates.com"
           git add public/
           if ! git diff --staged --quiet; then
-            git commit -m "chore(rates): auto-sync live cloud GPU pricing, 6 SEO subpages & daily history [skip ci]"
+            git commit -m "chore(rates): auto-sync live cloud GPU pricing, adaptive SEO subpages & daily history [skip ci]"
             git pull --rebase -X ours origin main
             git push origin HEAD:main
           fi
@@ -63,3 +68,10 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Ping IndexNow after Pages deploy
         run: python3 scripts/prerender_seo.py --ping-indexnow || true
+      - name: Submit sitemap to Google Search Console
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+        run: python3 scripts/gsc_autopilot.py --submit-sitemap --site-prop "sc-domain:gpurentalrates.com" --sitemap-url "https://gpurentalrates.com/sitemap.xml" || true
