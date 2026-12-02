@@ -1,13 +1,13 @@
 {
   "site": "GPURentalRates.com",
-  "updated_at_utc": "2026-12-01 02:00 UTC",
-  "updated_epoch": 1796090412,
+  "updated_at_utc": "2026-12-02 01:42 UTC",
+  "updated_epoch": 1796175721,
   "stale_warning": false,
   "summary": {
-    "total_offers": 195,
-    "providers_tracked": 22,
+    "total_offers": 192,
+    "providers_tracked": 21,
     "gpu_models_tracked": 13,
-    "in_stock_offers": 50
+    "in_stock_offers": 49
   },
   "gpu_summaries": [
     {
@@ -27,11 +27,11 @@
       "gpu_label": "NVIDIA B200",
       "vram_gb": 192,
       "arch": "Blackwell",
-      "offers_count": 10,
+      "offers_count": 9,
       "in_stock_count": 0,
-      "lowest_per_gpu_usd": 3.74,
+      "lowest_per_gpu_usd": 4.51,
       "median_per_gpu_usd": 6.99,
-      "reference_cloud_usd": 10.47,
+      "reference_cloud_usd": 12.63,
       "max_savings_pct": 64
     },
     {
@@ -40,7 +40,7 @@
       "vram_gb": 96,
       "arch": "Hopper",
       "offers_count": 2,
-      "in_stock_count": 1,
+      "in_stock_count": 0,
       "lowest_per_gpu_usd": 2.29,
       "median_per_gpu_usd": 4.23,
       "reference_cloud_usd": 6.41,
@@ -51,20 +51,20 @@
       "gpu_label": "NVIDIA H200 SXM",
       "vram_gb": 141,
       "arch": "Hopper",
-      "offers_count": 15,
-      "in_stock_count": 4,
-      "lowest_per_gpu_usd": 3.0,
+      "offers_count": 14,
+      "in_stock_count": 2,
+      "lowest_per_gpu_usd": 4.0,
       "median_per_gpu_usd": 4.52,
       "reference_cloud_usd": 8.6,
-      "max_savings_pct": 65
+      "max_savings_pct": 53
     },
     {
       "gpu_key": "H100",
       "gpu_label": "NVIDIA H100 80GB",
       "vram_gb": 80,
       "arch": "Hopper",
-      "offers_count": 39,
-      "in_stock_count": 7,
+      "offers_count": 38,
+      "in_stock_count": 9,
       "lowest_per_gpu_usd": 1.66,
       "median_per_gpu_usd": 3.13,
       "reference_cloud_usd": 8.8,
@@ -88,9 +88,9 @@
       "vram_gb": 80,
       "arch": "Ampere",
       "offers_count": 30,
-      "in_stock_count": 13,
+      "in_stock_count": 12,
       "lowest_per_gpu_usd": 1.35,
-      "median_per_gpu_usd": 1.85,
+      "median_per_gpu_usd": 1.86,
       "reference_cloud_usd": 5.12,
       "max_savings_pct": 74
     },
@@ -100,7 +100,7 @@
       "vram_gb": 40,
       "arch": "Ampere",
       "offers_count": 16,
-      "in_stock_count": 5,
+      "in_stock_count": 6,
       "lowest_per_gpu_usd": 1.36,
       "median_per_gpu_usd": 1.99,
       "reference_cloud_usd": 3.81,
@@ -112,7 +112,7 @@
       "vram_gb": 48,
       "arch": "Ada",
       "offers_count": 19,
-      "in_stock_count": 8,
+      "in_stock_count": 7,
       "lowest_per_gpu_usd": 0.69,
       "median_per_gpu_usd": 1.5,
       "reference_cloud_usd": 1.93,
@@ -123,7 +123,7 @@
       "gpu_label": "NVIDIA RTX 5090 32GB",
       "vram_gb": 32,
       "arch": "Blackwell",
-      "offers_count": 3,
+      "offers_count": 4,
       "in_stock_count": 0,
       "lowest_per_gpu_usd": 0.65,
       "median_per_gpu_usd": 0.7,
@@ -135,11 +135,11 @@
       "gpu_label": "NVIDIA RTX 4090 24GB",
       "vram_gb": 24,
       "arch": "Ada",
-      "offers_count": 6,
-      "in_stock_count": 0,
-      "lowest_per_gpu_usd": 0.4,
+      "offers_count": 5,
+      "in_stock_count": 1,
+      "lowest_per_gpu_usd": 0.49,
       "median_per_gpu_usd": 0.6,
-      "reference_cloud_usd": 1.12,
+      "reference_cloud_usd": 1.37,
       "max_savings_pct": 64
     },
     {
@@ -148,7 +148,7 @@
       "vram_gb": 48,
       "arch": "Ada",
       "offers_count": 9,
-      "in_stock_count": 2,
+      "in_stock_count": 3,
       "lowest_per_gpu_usd": 0.6,
       "median_per_gpu_usd": 0.74,
       "reference_cloud_usd": 1.68,
@@ -160,7 +160,7 @@
       "vram_gb": 48,
       "arch": "Ampere",
       "offers_count": 33,
-      "in_stock_count": 10,
+      "in_stock_count": 9,
       "lowest_per_gpu_usd": 0.5,
       "median_per_gpu_usd": 0.57,
       "reference_cloud_usd": 1.4,
@@ -291,28 +291,6 @@
       "in_stock": false,
       "live_regions": [
         "FI, Central"
-      ],
-      "is_reference": false
-    },
-    {
-      "provider_id": "boostrun",
-      "provider_name": "BoostRun",
-      "provider_url": "https://boostrun.com",
-      "tier": "NeoCloud",
-      "instance_name": "B200x8",
-      "gpu_key": "B200",
-      "gpu_label": "NVIDIA B200",
-      "vram_gb": 192,
-      "num_gpus": 8,
-      "interconnect": "SXM6 + NVLink",
-      "vcpus": 96,
-      "ram_gb": 2048,
-      "node_price_hr_usd": 29.92,
-      "price_per_gpu_hr_usd": 3.74,
-      "in_stock": false,
-      "live_regions": [
-        "US, Dallas, TX",
-        "US, Charlotte, NC"
       ],
       "is_reference": false
     },
@@ -524,7 +502,7 @@
       "ram_gb": 432,
       "node_price_hr_usd": 2.29,
       "price_per_gpu_hr_usd": 2.29,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
         "US, Dulles, VA"
       ],
@@ -552,27 +530,6 @@
       "is_reference": false
     },
     {
-      "provider_id": "horizon",
-      "provider_name": "Horizon",
-      "provider_url": "https://shadeform.ai",
-      "tier": "NeoCloud",
-      "instance_name": "H200-8",
-      "gpu_key": "H200",
-      "gpu_label": "NVIDIA H200 SXM",
-      "vram_gb": 141,
-      "num_gpus": 8,
-      "interconnect": "SXM5",
-      "vcpus": 160,
-      "ram_gb": 1536,
-      "node_price_hr_usd": 24.0,
-      "price_per_gpu_hr_usd": 3.0,
-      "in_stock": false,
-      "live_regions": [
-        "IS, Blonduos 3"
-      ],
-      "is_reference": false
-    },
-    {
       "provider_id": "excesssupply",
       "provider_name": "ExcessSupply",
       "provider_url": "https://shadeform.ai",
@@ -587,7 +544,7 @@
       "ram_gb": 2862,
       "node_price_hr_usd": 32.0,
       "price_per_gpu_hr_usd": 4.0,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
         "US, New Castle, DE"
       ],
@@ -739,9 +696,10 @@
       "ram_gb": 1600,
       "node_price_hr_usd": 36.13,
       "price_per_gpu_hr_usd": 4.52,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "FI, Helsinki"
+        "US, Kansas City, MO",
+        "FR, Paris"
       ],
       "is_reference": false
     },
@@ -937,27 +895,6 @@
       "is_reference": false
     },
     {
-      "provider_id": "horizon",
-      "provider_name": "Horizon",
-      "provider_url": "https://shadeform.ai",
-      "tier": "NeoCloud",
-      "instance_name": "H100-8",
-      "gpu_key": "H100",
-      "gpu_label": "NVIDIA H100 80GB",
-      "vram_gb": 80,
-      "num_gpus": 8,
-      "interconnect": "SXM5",
-      "vcpus": 160,
-      "ram_gb": 1536,
-      "node_price_hr_usd": 15.6,
-      "price_per_gpu_hr_usd": 1.95,
-      "in_stock": false,
-      "live_regions": [
-        "IS, Blonduos 2"
-      ],
-      "is_reference": false
-    },
-    {
       "provider_id": "latitude",
       "provider_name": "Latitude.sh",
       "provider_url": "https://www.latitude.sh",
@@ -1084,27 +1021,6 @@
       "is_reference": false
     },
     {
-      "provider_id": "denvr",
-      "provider_name": "Denvr Dataworks",
-      "provider_url": "https://www.denvrdata.com",
-      "tier": "NeoCloud",
-      "instance_name": "H100_80GB_SXM_8x",
-      "gpu_key": "H100",
-      "gpu_label": "NVIDIA H100 80GB",
-      "vram_gb": 80,
-      "num_gpus": 8,
-      "interconnect": "SXM5 + NVLink",
-      "vcpus": 208,
-      "ram_gb": 940,
-      "node_price_hr_usd": 20.0,
-      "price_per_gpu_hr_usd": 2.5,
-      "in_stock": false,
-      "live_regions": [
-        "US, Houston, TX"
-      ],
-      "is_reference": false
-    },
-    {
       "provider_id": "hyperstack",
       "provider_name": "Hyperstack",
       "provider_url": "https://hyperstack.cloud",
@@ -1117,8 +1033,8 @@
       "interconnect": "PCIE",
       "vcpus": 252,
       "ram_gb": 1440,
-      "node_price_hr_usd": 20.0,
-      "price_per_gpu_hr_usd": 2.5,
+      "node_price_hr_usd": 21.6,
+      "price_per_gpu_hr_usd": 2.7,
       "in_stock": false,
       "live_regions": [
         "CA, Montreal"
@@ -1138,8 +1054,8 @@
       "interconnect": "PCIE",
       "vcpus": 124,
       "ram_gb": 720,
-      "node_price_hr_usd": 10.0,
-      "price_per_gpu_hr_usd": 2.5,
+      "node_price_hr_usd": 10.8,
+      "price_per_gpu_hr_usd": 2.7,
       "in_stock": false,
       "live_regions": [
         "CA, Montreal"
@@ -1159,9 +1075,9 @@
       "interconnect": "PCIE",
       "vcpus": 28,
       "ram_gb": 180,
-      "node_price_hr_usd": 2.5,
-      "price_per_gpu_hr_usd": 2.5,
-      "in_stock": false,
+      "node_price_hr_usd": 2.7,
+      "price_per_gpu_hr_usd": 2.7,
+      "in_stock": true,
       "live_regions": [
         "CA, Montreal"
       ],
@@ -1180,8 +1096,8 @@
       "interconnect": "PCIE",
       "vcpus": 60,
       "ram_gb": 360,
-      "node_price_hr_usd": 5.0,
-      "price_per_gpu_hr_usd": 2.5,
+      "node_price_hr_usd": 5.4,
+      "price_per_gpu_hr_usd": 2.7,
       "in_stock": false,
       "live_regions": [
         "CA, Montreal"
@@ -1201,8 +1117,8 @@
       "interconnect": "PCIE + NVLink",
       "vcpus": 252,
       "ram_gb": 1440,
-      "node_price_hr_usd": 20.8,
-      "price_per_gpu_hr_usd": 2.6,
+      "node_price_hr_usd": 22.4,
+      "price_per_gpu_hr_usd": 2.8,
       "in_stock": false,
       "live_regions": [
         "CA, Montreal"
@@ -1224,10 +1140,30 @@
       "ram_gb": 944,
       "node_price_hr_usd": 24.0,
       "price_per_gpu_hr_usd": 3.0,
+      "in_stock": true,
+      "live_regions": [
+        "JP, Sendai"
+      ],
+      "is_reference": false
+    },
+    {
+      "provider_id": "denvr",
+      "provider_name": "Denvr Dataworks",
+      "provider_url": "https://www.denvrdata.com",
+      "tier": "NeoCloud",
+      "instance_name": "H100_80GB_SXM_8x",
+      "gpu_key": "H100",
+      "gpu_label": "NVIDIA H100 80GB",
+      "vram_gb": 80,
+      "num_gpus": 8,
+      "interconnect": "SXM5 + NVLink",
+      "vcpus": 208,
+      "ram_gb": 940,
+      "node_price_hr_usd": 24.4,
+      "price_per_gpu_hr_usd": 3.05,
       "in_stock": false,
       "live_regions": [
-        "JP, Sendai",
-        "JP, Fukushima"
+        "US, Houston, TX"
       ],
       "is_reference": false
     },
@@ -1374,10 +1310,9 @@
       "ram_gb": 256,
       "node_price_hr_usd": 6.26,
       "price_per_gpu_hr_usd": 3.13,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "US, Des Moines, IA",
-        "US, Kansas City, KS"
+        "US, Des Moines, IA"
       ],
       "is_reference": false
     },
@@ -1425,28 +1360,6 @@
       "is_reference": false
     },
     {
-      "provider_id": "hyperstack",
-      "provider_name": "Hyperstack",
-      "provider_url": "https://hyperstack.cloud",
-      "tier": "NeoCloud",
-      "instance_name": "n3-H100-SXM5x8",
-      "gpu_key": "H100",
-      "gpu_label": "NVIDIA H100 80GB",
-      "vram_gb": 80,
-      "num_gpus": 8,
-      "interconnect": "SXM5",
-      "vcpus": 192,
-      "ram_gb": 960,
-      "node_price_hr_usd": 25.6,
-      "price_per_gpu_hr_usd": 3.2,
-      "in_stock": false,
-      "live_regions": [
-        "US, Houston, TX",
-        "CA, Montreal"
-      ],
-      "is_reference": false
-    },
-    {
       "provider_id": "scaleway",
       "provider_name": "Scaleway",
       "provider_url": "https://www.scaleway.com",
@@ -1490,6 +1403,28 @@
       "is_reference": false
     },
     {
+      "provider_id": "hyperstack",
+      "provider_name": "Hyperstack",
+      "provider_url": "https://hyperstack.cloud",
+      "tier": "NeoCloud",
+      "instance_name": "n3-H100-SXM5x8",
+      "gpu_key": "H100",
+      "gpu_label": "NVIDIA H100 80GB",
+      "vram_gb": 80,
+      "num_gpus": 8,
+      "interconnect": "SXM5",
+      "vcpus": 192,
+      "ram_gb": 960,
+      "node_price_hr_usd": 30.72,
+      "price_per_gpu_hr_usd": 3.84,
+      "in_stock": false,
+      "live_regions": [
+        "US, Houston, TX",
+        "CA, Montreal"
+      ],
+      "is_reference": false
+    },
+    {
       "provider_id": "nebius",
       "provider_name": "Nebius AI",
       "provider_url": "https://nebius.com",
@@ -1504,7 +1439,7 @@
       "ram_gb": 1600,
       "node_price_hr_usd": 30.93,
       "price_per_gpu_hr_usd": 3.87,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "FI, Helsinki"
       ],
@@ -1525,7 +1460,7 @@
       "ram_gb": 200,
       "node_price_hr_usd": 3.98,
       "price_per_gpu_hr_usd": 3.98,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "FI, Helsinki"
       ],
@@ -1568,11 +1503,10 @@
       "ram_gb": 900,
       "node_price_hr_usd": 16.36,
       "price_per_gpu_hr_usd": 4.09,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
         "US, Dallas, TX",
-        "US, Austin, TX",
-        "US, Atlanta, GA"
+        "US, Austin, TX"
       ],
       "is_reference": false
     },
@@ -1591,10 +1525,10 @@
       "ram_gb": 450,
       "node_price_hr_usd": 8.38,
       "price_per_gpu_hr_usd": 4.19,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
         "US, Atlanta, GA",
-        "US, Dallas, TX"
+        "US, Austin, TX"
       ],
       "is_reference": false
     },
@@ -1634,10 +1568,10 @@
       "ram_gb": 225,
       "node_price_hr_usd": 4.36,
       "price_per_gpu_hr_usd": 4.36,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
         "US, Dallas, TX",
-        "US, Atlanta, GA"
+        "US, Austin, TX"
       ],
       "is_reference": false
     },
@@ -1833,6 +1767,27 @@
       "is_reference": false
     },
     {
+      "provider_id": "excesssupply",
+      "provider_name": "ExcessSupply",
+      "provider_url": "https://shadeform.ai",
+      "tier": "SpotPool",
+      "instance_name": "8x-a100-sxm4-80gb.128cpu.2003gib.927gib.85bae6db80",
+      "gpu_key": "A100_80G",
+      "gpu_label": "NVIDIA A100 80GB",
+      "vram_gb": 80,
+      "num_gpus": 8,
+      "interconnect": "SXM4 + NVLink",
+      "vcpus": 120,
+      "ram_gb": 1892,
+      "node_price_hr_usd": 10.8,
+      "price_per_gpu_hr_usd": 1.35,
+      "in_stock": false,
+      "live_regions": [
+        "JP, Kagawa"
+      ],
+      "is_reference": false
+    },
+    {
       "provider_id": "hyperstack",
       "provider_name": "Hyperstack",
       "provider_url": "https://hyperstack.cloud",
@@ -1845,8 +1800,8 @@
       "interconnect": "PCIE",
       "vcpus": 60,
       "ram_gb": 240,
-      "node_price_hr_usd": 2.7,
-      "price_per_gpu_hr_usd": 1.35,
+      "node_price_hr_usd": 2.8,
+      "price_per_gpu_hr_usd": 1.4,
       "in_stock": false,
       "live_regions": [
         "CA, Montreal"
@@ -1866,8 +1821,8 @@
       "interconnect": "PCIE",
       "vcpus": 124,
       "ram_gb": 480,
-      "node_price_hr_usd": 5.4,
-      "price_per_gpu_hr_usd": 1.35,
+      "node_price_hr_usd": 5.6,
+      "price_per_gpu_hr_usd": 1.4,
       "in_stock": false,
       "live_regions": [
         "CA, Montreal",
@@ -1888,8 +1843,8 @@
       "interconnect": "PCIE",
       "vcpus": 252,
       "ram_gb": 1440,
-      "node_price_hr_usd": 10.8,
-      "price_per_gpu_hr_usd": 1.35,
+      "node_price_hr_usd": 11.2,
+      "price_per_gpu_hr_usd": 1.4,
       "in_stock": false,
       "live_regions": [
         "CA, Montreal"
@@ -1909,49 +1864,7 @@
       "interconnect": "PCIE",
       "vcpus": 28,
       "ram_gb": 120,
-      "node_price_hr_usd": 1.35,
-      "price_per_gpu_hr_usd": 1.35,
-      "in_stock": false,
-      "live_regions": [
-        "CA, Montreal"
-      ],
-      "is_reference": false
-    },
-    {
-      "provider_id": "excesssupply",
-      "provider_name": "ExcessSupply",
-      "provider_url": "https://shadeform.ai",
-      "tier": "SpotPool",
-      "instance_name": "8x-a100-sxm4-80gb.128cpu.2003gib.927gib.85bae6db80",
-      "gpu_key": "A100_80G",
-      "gpu_label": "NVIDIA A100 80GB",
-      "vram_gb": 80,
-      "num_gpus": 8,
-      "interconnect": "SXM4 + NVLink",
-      "vcpus": 120,
-      "ram_gb": 1892,
-      "node_price_hr_usd": 10.8,
-      "price_per_gpu_hr_usd": 1.35,
-      "in_stock": true,
-      "live_regions": [
-        "JP, Kagawa"
-      ],
-      "is_reference": false
-    },
-    {
-      "provider_id": "hyperstack",
-      "provider_name": "Hyperstack",
-      "provider_url": "https://hyperstack.cloud",
-      "tier": "NeoCloud",
-      "instance_name": "n2-A100x8-NVLink-v2",
-      "gpu_key": "A100_80G",
-      "gpu_label": "NVIDIA A100 80GB",
-      "vram_gb": 80,
-      "num_gpus": 8,
-      "interconnect": "PCIE + NVLink",
-      "vcpus": 252,
-      "ram_gb": 960,
-      "node_price_hr_usd": 11.2,
+      "node_price_hr_usd": 1.4,
       "price_per_gpu_hr_usd": 1.4,
       "in_stock": false,
       "live_regions": [
@@ -1996,9 +1909,10 @@
       "ram_gb": 128,
       "node_price_hr_usd": 2.8,
       "price_per_gpu_hr_usd": 1.4,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Des Moines, IA"
+        "US, Des Moines, IA",
+        "US, Wichita, KS"
       ],
       "is_reference": false
     },
@@ -2017,9 +1931,10 @@
       "ram_gb": 64,
       "node_price_hr_usd": 1.4,
       "price_per_gpu_hr_usd": 1.4,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Des Moines, IA"
+        "US, Wichita, KS",
+        "US, Kansas City, KS"
       ],
       "is_reference": false
     },
@@ -2088,44 +2003,23 @@
       "is_reference": false
     },
     {
-      "provider_id": "denvr",
-      "provider_name": "Denvr Dataworks",
-      "provider_url": "https://www.denvrdata.com",
+      "provider_id": "hyperstack",
+      "provider_name": "Hyperstack",
+      "provider_url": "https://hyperstack.cloud",
       "tier": "NeoCloud",
-      "instance_name": "A100_80GB_SXM_1x",
-      "gpu_key": "A100_80G",
-      "gpu_label": "NVIDIA A100 80GB",
-      "vram_gb": 80,
-      "num_gpus": 1,
-      "interconnect": "SXM4",
-      "vcpus": 24,
-      "ram_gb": 116,
-      "node_price_hr_usd": 1.5,
-      "price_per_gpu_hr_usd": 1.5,
-      "in_stock": true,
-      "live_regions": [
-        "US, Houston, TX"
-      ],
-      "is_reference": false
-    },
-    {
-      "provider_id": "denvr",
-      "provider_name": "Denvr Dataworks",
-      "provider_url": "https://www.denvrdata.com",
-      "tier": "NeoCloud",
-      "instance_name": "A100_80GB_SXM_8x",
+      "instance_name": "n2-A100x8-NVLink-v2",
       "gpu_key": "A100_80G",
       "gpu_label": "NVIDIA A100 80GB",
       "vram_gb": 80,
       "num_gpus": 8,
-      "interconnect": "SXM4 + NVLink",
-      "vcpus": 200,
-      "ram_gb": 940,
-      "node_price_hr_usd": 12.2,
-      "price_per_gpu_hr_usd": 1.52,
+      "interconnect": "PCIE + NVLink",
+      "vcpus": 252,
+      "ram_gb": 960,
+      "node_price_hr_usd": 11.6,
+      "price_per_gpu_hr_usd": 1.45,
       "in_stock": false,
       "live_regions": [
-        "US, Houston, TX"
+        "CA, Montreal"
       ],
       "is_reference": false
     },
@@ -2298,6 +2192,48 @@
       "is_reference": false
     },
     {
+      "provider_id": "denvr",
+      "provider_name": "Denvr Dataworks",
+      "provider_url": "https://www.denvrdata.com",
+      "tier": "NeoCloud",
+      "instance_name": "A100_80GB_SXM_1x",
+      "gpu_key": "A100_80G",
+      "gpu_label": "NVIDIA A100 80GB",
+      "vram_gb": 80,
+      "num_gpus": 1,
+      "interconnect": "SXM4",
+      "vcpus": 24,
+      "ram_gb": 116,
+      "node_price_hr_usd": 2.05,
+      "price_per_gpu_hr_usd": 2.05,
+      "in_stock": true,
+      "live_regions": [
+        "US, Houston, TX"
+      ],
+      "is_reference": false
+    },
+    {
+      "provider_id": "denvr",
+      "provider_name": "Denvr Dataworks",
+      "provider_url": "https://www.denvrdata.com",
+      "tier": "NeoCloud",
+      "instance_name": "A100_80GB_SXM_8x",
+      "gpu_key": "A100_80G",
+      "gpu_label": "NVIDIA A100 80GB",
+      "vram_gb": 80,
+      "num_gpus": 8,
+      "interconnect": "SXM4 + NVLink",
+      "vcpus": 200,
+      "ram_gb": 940,
+      "node_price_hr_usd": 16.4,
+      "price_per_gpu_hr_usd": 2.05,
+      "in_stock": true,
+      "live_regions": [
+        "US, Houston, TX"
+      ],
+      "is_reference": false
+    },
+    {
       "provider_id": "crusoe",
       "provider_name": "Crusoe Cloud",
       "provider_url": "https://crusoe.ai",
@@ -2312,7 +2248,7 @@
       "ram_gb": 960,
       "node_price_hr_usd": 18.4,
       "price_per_gpu_hr_usd": 2.3,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "US, Culpeper, VA"
       ],
@@ -2378,8 +2314,8 @@
       "price_per_gpu_hr_usd": 3.0,
       "in_stock": true,
       "live_regions": [
-        "US, Chicago, IL",
-        "US, Dulles, VA"
+        "US, Dulles, VA",
+        "US, Chicago, IL"
       ],
       "is_reference": false
     },
@@ -2534,48 +2470,6 @@
       "is_reference": false
     },
     {
-      "provider_id": "denvr",
-      "provider_name": "Denvr Dataworks",
-      "provider_url": "https://www.denvrdata.com",
-      "tier": "NeoCloud",
-      "instance_name": "A100_40GB_SXM_8x",
-      "gpu_key": "A100",
-      "gpu_label": "NVIDIA A100 40GB",
-      "vram_gb": 40,
-      "num_gpus": 8,
-      "interconnect": "SXM4 + NVLink",
-      "vcpus": 120,
-      "ram_gb": 940,
-      "node_price_hr_usd": 11.2,
-      "price_per_gpu_hr_usd": 1.4,
-      "in_stock": true,
-      "live_regions": [
-        "CA, Calgary"
-      ],
-      "is_reference": false
-    },
-    {
-      "provider_id": "denvr",
-      "provider_name": "Denvr Dataworks",
-      "provider_url": "https://www.denvrdata.com",
-      "tier": "NeoCloud",
-      "instance_name": "A100_40GB_SXM_1x",
-      "gpu_key": "A100",
-      "gpu_label": "NVIDIA A100 40GB",
-      "vram_gb": 40,
-      "num_gpus": 1,
-      "interconnect": "SXM4",
-      "vcpus": 14,
-      "ram_gb": 117,
-      "node_price_hr_usd": 1.4,
-      "price_per_gpu_hr_usd": 1.4,
-      "in_stock": true,
-      "live_regions": [
-        "CA, Calgary"
-      ],
-      "is_reference": false
-    },
-    {
       "provider_id": "crusoe",
       "provider_name": "Crusoe Cloud",
       "provider_url": "https://crusoe.ai",
@@ -2660,6 +2554,48 @@
       "is_reference": false
     },
     {
+      "provider_id": "denvr",
+      "provider_name": "Denvr Dataworks",
+      "provider_url": "https://www.denvrdata.com",
+      "tier": "NeoCloud",
+      "instance_name": "A100_40GB_SXM_8x",
+      "gpu_key": "A100",
+      "gpu_label": "NVIDIA A100 40GB",
+      "vram_gb": 40,
+      "num_gpus": 8,
+      "interconnect": "SXM4 + NVLink",
+      "vcpus": 120,
+      "ram_gb": 940,
+      "node_price_hr_usd": 12.4,
+      "price_per_gpu_hr_usd": 1.55,
+      "in_stock": true,
+      "live_regions": [
+        "CA, Calgary"
+      ],
+      "is_reference": false
+    },
+    {
+      "provider_id": "denvr",
+      "provider_name": "Denvr Dataworks",
+      "provider_url": "https://www.denvrdata.com",
+      "tier": "NeoCloud",
+      "instance_name": "A100_40GB_SXM_1x",
+      "gpu_key": "A100",
+      "gpu_label": "NVIDIA A100 40GB",
+      "vram_gb": 40,
+      "num_gpus": 1,
+      "interconnect": "SXM4",
+      "vcpus": 14,
+      "ram_gb": 117,
+      "node_price_hr_usd": 1.55,
+      "price_per_gpu_hr_usd": 1.55,
+      "in_stock": true,
+      "live_regions": [
+        "CA, Calgary"
+      ],
+      "is_reference": false
+    },
+    {
       "provider_id": "lambdalabs",
       "provider_name": "Lambda",
       "provider_url": "https://lambdalabs.com/service/gpu-cloud",
@@ -2719,10 +2655,12 @@
       "ram_gb": 1800,
       "node_price_hr_usd": 15.92,
       "price_per_gpu_hr_usd": 1.99,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
+        "IL, Jerusalem",
+        "US, Dulles, VA",
         "DE, Frankfurt",
-        "IL, Jerusalem"
+        "US, Phoenix, AZ"
       ],
       "is_reference": false
     },
@@ -2917,7 +2855,6 @@
       "price_per_gpu_hr_usd": 0.98,
       "in_stock": true,
       "live_regions": [
-        "US, Des Moines, IA",
         "US, Kansas City, KS"
       ],
       "is_reference": false
@@ -2958,9 +2895,10 @@
       "ram_gb": 768,
       "node_price_hr_usd": 7.84,
       "price_per_gpu_hr_usd": 0.98,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Kansas City, KS"
+        "US, Des Moines, IA",
+        "US, Kansas City, MO"
       ],
       "is_reference": false
     },
@@ -3067,6 +3005,7 @@
       "price_per_gpu_hr_usd": 1.5,
       "in_stock": true,
       "live_regions": [
+        "US, Houston, TX",
         "US, Culpeper, VA"
       ],
       "is_reference": false
@@ -3312,19 +3251,19 @@
       "provider_name": "ExcessSupply",
       "provider_url": "https://shadeform.ai",
       "tier": "SpotPool",
-      "instance_name": "rtx4090.8x.epyc-rome.88vcpu.200gib.7079gib",
-      "gpu_key": "RTX4090",
-      "gpu_label": "NVIDIA RTX 4090 24GB",
-      "vram_gb": 24,
+      "instance_name": "8x-rtx5090.128cpu.503gib.7149gib.7d57636479",
+      "gpu_key": "RTX5090",
+      "gpu_label": "NVIDIA RTX 5090 32GB",
+      "vram_gb": 32,
       "num_gpus": 8,
       "interconnect": "PCIE",
-      "vcpus": 88,
-      "ram_gb": 200,
-      "node_price_hr_usd": 3.2,
-      "price_per_gpu_hr_usd": 0.4,
+      "vcpus": 120,
+      "ram_gb": 468,
+      "node_price_hr_usd": 6.88,
+      "price_per_gpu_hr_usd": 0.86,
       "in_stock": false,
       "live_regions": [
-        "US, Casper, WY"
+        "us-east-3"
       ],
       "is_reference": false
     },
@@ -3364,7 +3303,7 @@
       "ram_gb": 70,
       "node_price_hr_usd": 0.6,
       "price_per_gpu_hr_usd": 0.6,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "NO, Central"
       ],
@@ -3469,7 +3408,7 @@
       "ram_gb": 320,
       "node_price_hr_usd": 2.96,
       "price_per_gpu_hr_usd": 0.74,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "US, Kansas City, KS",
         "US, Des Moines, IA"
@@ -3685,9 +3624,10 @@
       "ram_gb": 58,
       "node_price_hr_usd": 0.5,
       "price_per_gpu_hr_usd": 0.5,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "CA, Montreal"
+        "CA, Montreal",
+        "NO, Oslo"
       ],
       "is_reference": false
     },
@@ -3971,7 +3911,7 @@
       "price_per_gpu_hr_usd": 0.53,
       "in_stock": true,
       "live_regions": [
-        "US, Des Moines, IA"
+        "US, Wichita, KS"
       ],
       "is_reference": false
     },
@@ -3992,7 +3932,6 @@
       "price_per_gpu_hr_usd": 0.57,
       "in_stock": true,
       "live_regions": [
-        "US, Des Moines, IA",
         "US, Wichita, KS",
         "US, Kansas City, KS"
       ],
@@ -4015,8 +3954,8 @@
       "price_per_gpu_hr_usd": 0.57,
       "in_stock": true,
       "live_regions": [
-        "US, Kansas City, KS",
-        "US, Des Moines, IA"
+        "US, Wichita, KS",
+        "US, Kansas City, KS"
       ],
       "is_reference": false
     },

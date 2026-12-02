@@ -1,7 +1,7 @@
 {
   "site": "GPURentalRates.com",
   "version": "5.5",
-  "updated_at_utc": "2026-12-02 01:35 UTC",
+  "updated_at_utc": "2026-12-02 01:42 UTC",
   "iso_week": "2026-W49",
   "gsc_auth_mode": "unconfigured",
   "adaptive_gate": {
@@ -17,41 +17,41 @@
   },
   "dynamic_seeds_count": 26,
   "total_signals_collected": 186,
-  "commercial_signals_count": 158,
+  "commercial_signals_count": 159,
   "candidate_pool_total": 31,
   "candidate_pool_ready": 28,
   "ranked_ready_candidates": [
     {
       "slug": "h100-vs-h200-rental-rates",
-      "live_offers": 54,
+      "live_offers": 52,
       "rank_score": 1402,
       "trigger_query": "h100 vs h200 price",
       "trigger_source": "google_us_autocomplete"
     },
     {
       "slug": "h100-vs-a100-rental-rates",
-      "live_offers": 85,
+      "live_offers": 84,
       "rank_score": 1401,
       "trigger_query": "h100 vs a100 gpu",
       "trigger_source": "google_us_autocomplete"
     },
     {
       "slug": "h200-vs-b200-rental-rates",
-      "live_offers": 25,
+      "live_offers": 23,
       "rank_score": 1400,
       "trigger_query": "h100 vs h200 vs b200",
       "trigger_source": "google_us_autocomplete"
     },
     {
       "slug": "b200-vs-b300-rental-rates",
-      "live_offers": 16,
+      "live_offers": 15,
       "rank_score": 1400,
       "trigger_query": "h200 vs b200 vs b300",
       "trigger_source": "google_us_autocomplete"
     },
     {
       "slug": "h100-nvl-rental-rates",
-      "live_offers": 42,
+      "live_offers": 41,
       "rank_score": 1250,
       "trigger_query": "h100 rental price",
       "trigger_source": "google_us_autocomplete"
@@ -72,8 +72,8 @@
     },
     {
       "slug": "h100-vs-l40s-rental-rates",
-      "live_offers": 58,
-      "rank_score": 754,
+      "live_offers": 57,
+      "rank_score": 755,
       "trigger_query": "l40s gpu vs h100",
       "trigger_source": "google_us_autocomplete"
     },
@@ -152,6 +152,12 @@
   "newly_promoted_this_run": [],
   "top_live_queries": [
     {
+      "query": "gpu rental prices",
+      "score": 1252,
+      "source": "google_us_autocomplete",
+      "seed": "gpu rental"
+    },
+    {
       "query": "cloud gpu rental",
       "score": 1252,
       "source": "google_us_autocomplete",
@@ -188,7 +194,7 @@
       "seed": "h100 vs a100"
     },
     {
-      "query": "gpu rental prices",
+      "query": "gpu rental price tracker",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "gpu rental"
@@ -284,12 +290,6 @@
       "seed": "a100 rental"
     },
     {
-      "query": "gpu rental price tracker",
-      "score": 950,
-      "source": "google_us_autocomplete",
-      "seed": "gpu rental"
-    },
-    {
       "query": "h200 rental price index",
       "score": 950,
       "source": "google_us_autocomplete",
@@ -300,6 +300,12 @@
       "score": 950,
       "source": "google_us_autocomplete",
       "seed": "rtx4090 gpu price"
+    },
+    {
+      "query": "h100 vs h200 vs b200 vs b300",
+      "score": 850,
+      "source": "google_us_autocomplete",
+      "seed": "h100 vs h200"
     },
     {
       "query": "h200 vs b200 gpu",
@@ -324,12 +330,6 @@
       "score": 800,
       "source": "google_us_autocomplete",
       "seed": "h200 rental"
-    },
-    {
-      "query": "rtx 5090 cloud pc",
-      "score": 800,
-      "source": "google_us_autocomplete",
-      "seed": "rtx 5090 cloud"
     }
   ]
 }
