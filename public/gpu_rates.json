@@ -1,13 +1,13 @@
 {
   "site": "GPURentalRates.com",
-  "updated_at_utc": "2026-12-05 20:28 UTC",
-  "updated_epoch": 1796502489,
+  "updated_at_utc": "2026-12-06 07:28 UTC",
+  "updated_epoch": 1796542134,
   "stale_warning": false,
   "summary": {
     "total_offers": 182,
     "providers_tracked": 19,
     "gpu_models_tracked": 13,
-    "in_stock_offers": 58
+    "in_stock_offers": 60
   },
   "gpu_summaries": [
     {
@@ -64,7 +64,7 @@
       "vram_gb": 80,
       "arch": "Hopper",
       "offers_count": 29,
-      "in_stock_count": 6,
+      "in_stock_count": 10,
       "lowest_per_gpu_usd": 2.7,
       "median_per_gpu_usd": 3.13,
       "reference_cloud_usd": 8.8,
@@ -88,7 +88,7 @@
       "vram_gb": 80,
       "arch": "Ampere",
       "offers_count": 30,
-      "in_stock_count": 17,
+      "in_stock_count": 16,
       "lowest_per_gpu_usd": 1.35,
       "median_per_gpu_usd": 1.86,
       "reference_cloud_usd": 5.12,
@@ -100,7 +100,7 @@
       "vram_gb": 40,
       "arch": "Ampere",
       "offers_count": 16,
-      "in_stock_count": 5,
+      "in_stock_count": 7,
       "lowest_per_gpu_usd": 1.36,
       "median_per_gpu_usd": 1.99,
       "reference_cloud_usd": 3.81,
@@ -148,7 +148,7 @@
       "vram_gb": 48,
       "arch": "Ada",
       "offers_count": 9,
-      "in_stock_count": 2,
+      "in_stock_count": 0,
       "lowest_per_gpu_usd": 0.6,
       "median_per_gpu_usd": 0.74,
       "reference_cloud_usd": 1.68,
@@ -160,7 +160,7 @@
       "vram_gb": 48,
       "arch": "Ampere",
       "offers_count": 33,
-      "in_stock_count": 12,
+      "in_stock_count": 11,
       "lowest_per_gpu_usd": 0.5,
       "median_per_gpu_usd": 0.57,
       "reference_cloud_usd": 1.4,
@@ -1184,7 +1184,7 @@
       "ram_gb": 192,
       "node_price_hr_usd": 3.37,
       "price_per_gpu_hr_usd": 3.37,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "US, Dallas, TX"
       ],
@@ -1249,7 +1249,7 @@
       "ram_gb": 900,
       "node_price_hr_usd": 16.36,
       "price_per_gpu_hr_usd": 4.09,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "US, Dallas, TX",
         "US, Austin, TX"
@@ -1293,10 +1293,9 @@
       "ram_gb": 200,
       "node_price_hr_usd": 4.29,
       "price_per_gpu_hr_usd": 4.29,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "US, Salt Lake City, UT",
-        "IN, Mumbai"
+        "US, Salt Lake City, UT"
       ],
       "is_reference": false
     },
@@ -1315,10 +1314,9 @@
       "ram_gb": 225,
       "node_price_hr_usd": 4.36,
       "price_per_gpu_hr_usd": 4.36,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "US, Dallas, TX",
-        "US, Atlanta, GA"
+        "US, Dallas, TX"
       ],
       "is_reference": false
     },
@@ -1677,9 +1675,10 @@
       "ram_gb": 64,
       "node_price_hr_usd": 1.4,
       "price_per_gpu_hr_usd": 1.4,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Des Moines, IA"
+        "US, Wichita, KS",
+        "US, Kansas City, KS"
       ],
       "is_reference": false
     },
@@ -2379,10 +2378,9 @@
       "ram_gb": 800,
       "node_price_hr_usd": 7.96,
       "price_per_gpu_hr_usd": 1.99,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "US, Dallas, TX",
-        "IN, Mumbai"
+        "US, Dallas, TX"
       ],
       "is_reference": false
     },
@@ -2403,7 +2401,9 @@
       "price_per_gpu_hr_usd": 1.99,
       "in_stock": true,
       "live_regions": [
+        "US, Dulles, VA",
         "DE, Frankfurt",
+        "US, San Jose, Ca",
         "JP, Tokyo"
       ],
       "is_reference": false
@@ -2423,10 +2423,9 @@
       "ram_gb": 400,
       "node_price_hr_usd": 3.98,
       "price_per_gpu_hr_usd": 1.99,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "US, Dallas, TX",
-        "IN, Mumbai"
+        "US, Dallas, TX"
       ],
       "is_reference": false
     },
@@ -2620,6 +2619,7 @@
       "price_per_gpu_hr_usd": 0.98,
       "in_stock": true,
       "live_regions": [
+        "US, Des Moines, IA",
         "US, Kansas City, KS"
       ],
       "is_reference": false
@@ -3015,7 +3015,7 @@
       "provider_name": "ExcessSupply",
       "provider_url": "https://shadeform.ai",
       "tier": "SpotPool",
-      "instance_name": "8x-rtx5090.128cpu.503gib.7149gib.7d57636479",
+      "instance_name": "8x-rtx5090.128cpu.503gib.7149gib.47440e9c7a",
       "gpu_key": "RTX5090",
       "gpu_label": "NVIDIA RTX 5090 32GB",
       "vram_gb": 32,
@@ -3215,9 +3215,10 @@
       "ram_gb": 160,
       "node_price_hr_usd": 1.48,
       "price_per_gpu_hr_usd": 0.74,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Kansas City, KS"
+        "US, Kansas City, KS",
+        "US, Kansas City, MO"
       ],
       "is_reference": false
     },
@@ -3236,7 +3237,7 @@
       "ram_gb": 80,
       "node_price_hr_usd": 0.74,
       "price_per_gpu_hr_usd": 0.74,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
         "US, Des Moines, IA",
         "US, Kansas City, KS"
@@ -3495,9 +3496,10 @@
       "ram_gb": 48,
       "node_price_hr_usd": 1.02,
       "price_per_gpu_hr_usd": 0.51,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Kansas City, KS"
+        "US, Des Moines, IA",
+        "US, Wichita, KS"
       ],
       "is_reference": false
     },
@@ -3690,10 +3692,10 @@
       "ram_gb": 48,
       "node_price_hr_usd": 0.53,
       "price_per_gpu_hr_usd": 0.53,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "US, Kansas City, KS",
-        "US, Des Moines, IA"
+        "US, Des Moines, IA",
+        "US, Wichita, KS"
       ],
       "is_reference": false
     },
@@ -3737,6 +3739,7 @@
       "price_per_gpu_hr_usd": 0.57,
       "in_stock": true,
       "live_regions": [
+        "US, Kansas City, KS",
         "US, Wichita, KS",
         "US, Des Moines, IA"
       ],
@@ -3951,9 +3954,10 @@
       "ram_gb": 400,
       "node_price_hr_usd": 4.36,
       "price_per_gpu_hr_usd": 1.09,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Dallas, TX"
+        "IN, Mumbai",
+        "US, Chicago, IL"
       ],
       "is_reference": false
     },
