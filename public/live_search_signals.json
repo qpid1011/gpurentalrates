@@ -1,7 +1,7 @@
 {
   "site": "GPURentalRates.com",
   "version": "5.5",
-  "updated_at_utc": "2026-12-06 07:28 UTC",
+  "updated_at_utc": "2026-12-06 20:29 UTC",
   "iso_week": "2026-W49",
   "gsc_auth_mode": "unconfigured",
   "adaptive_gate": {
@@ -176,12 +176,6 @@
       "seed": "cloud gpu"
     },
     {
-      "query": "b200 gpu price",
-      "score": 1251,
-      "source": "google_us_autocomplete",
-      "seed": "b200 gpu"
-    },
-    {
       "query": "h100 vs h200 gpu",
       "score": 1251,
       "source": "google_us_autocomplete",
@@ -218,7 +212,13 @@
       "seed": "h200 rental"
     },
     {
-      "query": "b300 gpu cost",
+      "query": "b200 gpu price",
+      "score": 1250,
+      "source": "google_us_autocomplete",
+      "seed": "b200 gpu"
+    },
+    {
+      "query": "b300 gpu price",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "b300 gpu"
