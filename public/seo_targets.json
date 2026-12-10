@@ -280,6 +280,19 @@
       "default_hours": 40,
       "ref_label": "On-Demand Prosumer Cloud GPU Benchmark",
       "interconnect_faq": "RTX 4090 (24 GB GDDR6X, 1.01 TB/s) delivers top price-performance per dollar for 7B\u201314B LLM inference, ComfyUI/Flux image-video generation, Whisper transcription, and CI evaluation jobs that fit inside 24 GB VRAM."
+    },
+    {
+      "slug": "h100-vs-h200-rental-rates",
+      "gpu_keys": [
+        "H100",
+        "H200"
+      ],
+      "target_query": "NVIDIA H100 vs H200 Cloud Rental Rates & Hourly Price Comparison",
+      "short_label": "H100 80GB vs H200 141GB",
+      "default_gpu_count": 8,
+      "default_hours": 72,
+      "ref_label": "AWS p5 vs p5en 8x Hopper List Benchmark",
+      "interconnect_faq": "Compare H100 (80 GB HBM3, 3.35 TB/s) vs H200 (141 GB HBM3e, 4.8 TB/s): H100 wins on raw $/hr floor for compute-bound training, whereas H200 cuts $/token by 25%\u201340% on memory-bandwidth-bound 70B+ long-context vLLM serving."
     }
   ],
   "auto_promotions": [
@@ -309,6 +322,15 @@
       "trigger_score": 1250,
       "trigger_source": "google_us_autocomplete",
       "live_offers_verified": 7
+    },
+    {
+      "slug": "h100-vs-h200-rental-rates",
+      "iso_week": "2026-W50",
+      "promoted_at_utc": "2026-12-10 02:59 UTC",
+      "trigger_query": "h100 vs h200 price",
+      "trigger_score": 1252,
+      "trigger_source": "google_us_autocomplete",
+      "live_offers_verified": 40
     }
   ],
   "queries_by_slug": {
@@ -378,6 +400,14 @@
       "rtx 4090 gpu price",
       "rtx 6000 ada vs rtx 4090",
       "rtx 6000 ada vs 5090"
+    ],
+    "h100-vs-h200-rental-rates": [
+      "h100 vs h200 price",
+      "h100 vs h200 gpu",
+      "h100 vs a100 gpu",
+      "h100 rental price",
+      "h200 rental price",
+      "h100 vs h200 vs b200"
     ]
   }
 }

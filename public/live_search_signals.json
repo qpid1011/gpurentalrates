@@ -1,19 +1,19 @@
 {
   "site": "GPURentalRates.com",
   "version": "5.5",
-  "updated_at_utc": "2026-12-09 11:18 UTC",
+  "updated_at_utc": "2026-12-10 02:59 UTC",
   "iso_week": "2026-W50",
   "gsc_auth_mode": "unconfigured",
   "adaptive_gate": {
-    "gate_state": "HOLD_CONSOLIDATE",
+    "gate_state": "SLOW_DRIP_RECOVERY",
     "sensor_mode": "baseline_pacer",
     "indexed_count": 2,
     "sitemap_urls_checked": 10,
     "indexed_ratio": 0.2,
-    "weekly_cap": 0,
+    "weekly_cap": 1,
     "added_this_week": 0,
-    "allowed_this_run": 0,
-    "days_since_last_promotion": 9
+    "allowed_this_run": 1,
+    "days_since_last_promotion": 10
   },
   "dynamic_seeds_count": 26,
   "total_signals_collected": 186,
@@ -148,8 +148,18 @@
       "trigger_source": null
     }
   ],
-  "active_subpages_count": 9,
-  "newly_promoted_this_run": [],
+  "active_subpages_count": 10,
+  "newly_promoted_this_run": [
+    {
+      "slug": "h100-vs-h200-rental-rates",
+      "iso_week": "2026-W50",
+      "promoted_at_utc": "2026-12-10 02:59 UTC",
+      "trigger_query": "h100 vs h200 price",
+      "trigger_score": 1252,
+      "trigger_source": "google_us_autocomplete",
+      "live_offers_verified": 40
+    }
+  ],
   "top_live_queries": [
     {
       "query": "gpu rental prices",
