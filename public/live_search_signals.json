@@ -1,33 +1,26 @@
 {
   "site": "GPURentalRates.com",
   "version": "5.5",
-  "updated_at_utc": "2026-12-10 02:59 UTC",
+  "updated_at_utc": "2026-12-10 22:39 UTC",
   "iso_week": "2026-W50",
   "gsc_auth_mode": "unconfigured",
   "adaptive_gate": {
-    "gate_state": "SLOW_DRIP_RECOVERY",
+    "gate_state": "HOLD_CONSOLIDATE",
     "sensor_mode": "baseline_pacer",
     "indexed_count": 2,
-    "sitemap_urls_checked": 10,
-    "indexed_ratio": 0.2,
-    "weekly_cap": 1,
-    "added_this_week": 0,
-    "allowed_this_run": 1,
-    "days_since_last_promotion": 10
+    "sitemap_urls_checked": 11,
+    "indexed_ratio": 0.182,
+    "weekly_cap": 0,
+    "added_this_week": 1,
+    "allowed_this_run": 0,
+    "days_since_last_promotion": 0
   },
   "dynamic_seeds_count": 26,
   "total_signals_collected": 186,
   "commercial_signals_count": 158,
   "candidate_pool_total": 30,
-  "candidate_pool_ready": 23,
+  "candidate_pool_ready": 22,
   "ranked_ready_candidates": [
-    {
-      "slug": "h100-vs-h200-rental-rates",
-      "live_offers": 40,
-      "rank_score": 1402,
-      "trigger_query": "h100 vs h200 price",
-      "trigger_source": "google_us_autocomplete"
-    },
     {
       "slug": "h100-vs-a100-rental-rates",
       "live_offers": 74,
@@ -37,7 +30,7 @@
     },
     {
       "slug": "h200-vs-b200-rental-rates",
-      "live_offers": 21,
+      "live_offers": 20,
       "rank_score": 1400,
       "trigger_query": "h100 vs h200 vs b200",
       "trigger_source": "google_us_autocomplete"
@@ -121,7 +114,7 @@
     },
     {
       "slug": "verda-gpu-pricing",
-      "live_offers": 28,
+      "live_offers": 27,
       "rank_score": 0,
       "trigger_query": null,
       "trigger_source": null
@@ -146,20 +139,17 @@
       "rank_score": 0,
       "trigger_query": null,
       "trigger_source": null
+    },
+    {
+      "slug": "scaleway-gpu-pricing",
+      "live_offers": 7,
+      "rank_score": 0,
+      "trigger_query": null,
+      "trigger_source": null
     }
   ],
   "active_subpages_count": 10,
-  "newly_promoted_this_run": [
-    {
-      "slug": "h100-vs-h200-rental-rates",
-      "iso_week": "2026-W50",
-      "promoted_at_utc": "2026-12-10 02:59 UTC",
-      "trigger_query": "h100 vs h200 price",
-      "trigger_score": 1252,
-      "trigger_source": "google_us_autocomplete",
-      "live_offers_verified": 40
-    }
-  ],
+  "newly_promoted_this_run": [],
   "top_live_queries": [
     {
       "query": "gpu rental prices",
