@@ -163,10 +163,10 @@
       "seed": "a100 rental"
     },
     {
-      "query": "h200 vs b200 performance",
+      "query": "rtx 4090 gpu price",
       "score": 850,
       "source": "google_us_autocomplete",
-      "seed": "h200 vs b200"
+      "seed": "rtx4090 gpu price"
     }
   ],
   "pages": [
@@ -364,7 +364,7 @@
       "h100 vs a100 vs v100",
       "a100 rental price over time",
       "h100 vs a100 price",
-      "h100 vs a100 vs h200"
+      "h100 vs h200 vs a100"
     ],
     "rtx-5090-rental-rates": [
       "rtx 5090 cloud gaming",

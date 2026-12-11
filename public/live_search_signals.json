@@ -1,19 +1,19 @@
 {
   "site": "GPURentalRates.com",
   "version": "5.5",
-  "updated_at_utc": "2026-12-10 22:39 UTC",
+  "updated_at_utc": "2026-12-11 15:02 UTC",
   "iso_week": "2026-W50",
   "gsc_auth_mode": "unconfigured",
   "adaptive_gate": {
     "gate_state": "HOLD_CONSOLIDATE",
     "sensor_mode": "baseline_pacer",
-    "indexed_count": 2,
+    "indexed_count": 3,
     "sitemap_urls_checked": 11,
-    "indexed_ratio": 0.182,
+    "indexed_ratio": 0.273,
     "weekly_cap": 0,
     "added_this_week": 1,
     "allowed_this_run": 0,
-    "days_since_last_promotion": 0
+    "days_since_last_promotion": 1
   },
   "dynamic_seeds_count": 26,
   "total_signals_collected": 186,
@@ -296,16 +296,16 @@
       "seed": "a100 rental"
     },
     {
-      "query": "h200 vs b200 performance",
-      "score": 850,
-      "source": "google_us_autocomplete",
-      "seed": "h200 vs b200"
-    },
-    {
       "query": "rtx 4090 gpu price",
       "score": 850,
       "source": "google_us_autocomplete",
       "seed": "rtx4090 gpu price"
+    },
+    {
+      "query": "h200 vs b200 performance",
+      "score": 751,
+      "source": "google_us_autocomplete",
+      "seed": "h200 vs b200"
     },
     {
       "query": "gpu rental rates chart",
