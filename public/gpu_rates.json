@@ -1,13 +1,13 @@
 {
   "site": "GPURentalRates.com",
-  "updated_at_utc": "2026-12-11 15:02 UTC",
-  "updated_epoch": 1797001365,
+  "updated_at_utc": "2026-12-12 09:32 UTC",
+  "updated_epoch": 1797067956,
   "stale_warning": false,
   "summary": {
-    "total_offers": 177,
-    "providers_tracked": 18,
+    "total_offers": 175,
+    "providers_tracked": 17,
     "gpu_models_tracked": 13,
-    "in_stock_offers": 39
+    "in_stock_offers": 44
   },
   "gpu_summaries": [
     {
@@ -15,11 +15,11 @@
       "gpu_label": "NVIDIA B300 (Blackwell Ultra)",
       "vram_gb": 288,
       "arch": "Blackwell",
-      "offers_count": 6,
-      "in_stock_count": 0,
-      "lowest_per_gpu_usd": 9.01,
+      "offers_count": 5,
+      "in_stock_count": 1,
+      "lowest_per_gpu_usd": 9.0,
       "median_per_gpu_usd": 12.97,
-      "reference_cloud_usd": 25.23,
+      "reference_cloud_usd": 25.2,
       "max_savings_pct": 64
     },
     {
@@ -40,7 +40,7 @@
       "vram_gb": 96,
       "arch": "Hopper",
       "offers_count": 1,
-      "in_stock_count": 0,
+      "in_stock_count": 1,
       "lowest_per_gpu_usd": 2.29,
       "median_per_gpu_usd": 2.29,
       "reference_cloud_usd": 6.41,
@@ -52,7 +52,7 @@
       "vram_gb": 141,
       "arch": "Hopper",
       "offers_count": 11,
-      "in_stock_count": 0,
+      "in_stock_count": 2,
       "lowest_per_gpu_usd": 4.0,
       "median_per_gpu_usd": 4.47,
       "reference_cloud_usd": 8.6,
@@ -64,7 +64,7 @@
       "vram_gb": 80,
       "arch": "Hopper",
       "offers_count": 28,
-      "in_stock_count": 4,
+      "in_stock_count": 9,
       "lowest_per_gpu_usd": 2.7,
       "median_per_gpu_usd": 3.13,
       "reference_cloud_usd": 8.8,
@@ -88,7 +88,7 @@
       "vram_gb": 80,
       "arch": "Ampere",
       "offers_count": 30,
-      "in_stock_count": 14,
+      "in_stock_count": 15,
       "lowest_per_gpu_usd": 1.35,
       "median_per_gpu_usd": 1.86,
       "reference_cloud_usd": 5.12,
@@ -112,7 +112,7 @@
       "vram_gb": 48,
       "arch": "Ada",
       "offers_count": 17,
-      "in_stock_count": 6,
+      "in_stock_count": 4,
       "lowest_per_gpu_usd": 0.69,
       "median_per_gpu_usd": 1.5,
       "reference_cloud_usd": 1.93,
@@ -123,7 +123,7 @@
       "gpu_label": "NVIDIA RTX 5090 32GB",
       "vram_gb": 32,
       "arch": "Blackwell",
-      "offers_count": 4,
+      "offers_count": 3,
       "in_stock_count": 0,
       "lowest_per_gpu_usd": 0.65,
       "median_per_gpu_usd": 0.7,
@@ -136,7 +136,7 @@
       "vram_gb": 24,
       "arch": "Ada",
       "offers_count": 6,
-      "in_stock_count": 0,
+      "in_stock_count": 1,
       "lowest_per_gpu_usd": 0.49,
       "median_per_gpu_usd": 0.6,
       "reference_cloud_usd": 1.37,
@@ -148,7 +148,7 @@
       "vram_gb": 48,
       "arch": "Ada",
       "offers_count": 9,
-      "in_stock_count": 1,
+      "in_stock_count": 0,
       "lowest_per_gpu_usd": 0.6,
       "median_per_gpu_usd": 0.74,
       "reference_cloud_usd": 1.68,
@@ -160,7 +160,7 @@
       "vram_gb": 48,
       "arch": "Ampere",
       "offers_count": 33,
-      "in_stock_count": 8,
+      "in_stock_count": 5,
       "lowest_per_gpu_usd": 0.5,
       "median_per_gpu_usd": 0.57,
       "reference_cloud_usd": 1.4,
@@ -169,44 +169,23 @@
   ],
   "offers": [
     {
-      "provider_id": "scaleway",
-      "provider_name": "Scaleway",
-      "provider_url": "https://www.scaleway.com",
-      "tier": "Cloud",
-      "instance_name": "B300-SXM-8-288G",
-      "gpu_key": "B300",
-      "gpu_label": "NVIDIA B300 (Blackwell Ultra)",
-      "vram_gb": 288,
-      "num_gpus": 8,
-      "interconnect": "SXM6 + NVLink",
-      "vcpus": 224,
-      "ram_gb": 3750,
-      "node_price_hr_usd": 72.06,
-      "price_per_gpu_hr_usd": 9.01,
-      "in_stock": false,
-      "live_regions": [
-        "FR, Paris"
-      ],
-      "is_reference": false
-    },
-    {
       "provider_id": "excesssupply",
       "provider_name": "ExcessSupply",
       "provider_url": "https://shadeform.ai",
       "tier": "SpotPool",
-      "instance_name": "8x-b300-sxm6-pc.128cpu.3023gib.7149gib.6900920274",
+      "instance_name": "8x-b300-sxm6-pc.128cpu.3023gib.3572gib.f19e036d5c",
       "gpu_key": "B300",
       "gpu_label": "NVIDIA B300 (Blackwell Ultra)",
       "vram_gb": 288,
       "num_gpus": 8,
       "interconnect": "SXM6 + NVLink",
       "vcpus": 120,
-      "ram_gb": 2860,
-      "node_price_hr_usd": 76.0,
-      "price_per_gpu_hr_usd": 9.5,
-      "in_stock": false,
+      "ram_gb": 2862,
+      "node_price_hr_usd": 72.0,
+      "price_per_gpu_hr_usd": 9.0,
+      "in_stock": true,
       "live_regions": [
-        "US, Salt Lake City, UT"
+        "us-west-2"
       ],
       "is_reference": false
     },
@@ -502,7 +481,7 @@
       "ram_gb": 432,
       "node_price_hr_usd": 2.29,
       "price_per_gpu_hr_usd": 2.29,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "US, Dulles, VA"
       ],
@@ -523,7 +502,7 @@
       "ram_gb": 2862,
       "node_price_hr_usd": 32.0,
       "price_per_gpu_hr_usd": 4.0,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "US, New Castle, DE"
       ],
@@ -588,7 +567,7 @@
       "ram_gb": 1904,
       "node_price_hr_usd": 34.8,
       "price_per_gpu_hr_usd": 4.35,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "JP, Kagawa"
       ],
@@ -823,7 +802,7 @@
       "ram_gb": 180,
       "node_price_hr_usd": 2.7,
       "price_per_gpu_hr_usd": 2.7,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "CA, Montreal"
       ],
@@ -844,7 +823,7 @@
       "ram_gb": 360,
       "node_price_hr_usd": 5.4,
       "price_per_gpu_hr_usd": 2.7,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "CA, Montreal"
       ],
@@ -886,10 +865,9 @@
       "ram_gb": 944,
       "node_price_hr_usd": 24.0,
       "price_per_gpu_hr_usd": 3.0,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "JP, Sendai",
-        "JP, Fukushima"
+        "JP, Sendai"
       ],
       "is_reference": false
     },
@@ -1079,10 +1057,9 @@
       "ram_gb": 128,
       "node_price_hr_usd": 3.13,
       "price_per_gpu_hr_usd": 3.13,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "US, Des Moines, IA",
-        "US, Kansas City, KS"
+        "US, Des Moines, IA"
       ],
       "is_reference": false
     },
@@ -1145,10 +1122,9 @@
       "ram_gb": 240,
       "node_price_hr_usd": 3.3,
       "price_per_gpu_hr_usd": 3.3,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "FR, Paris",
-        "PL, Warsaw"
+        "FR, Paris"
       ],
       "is_reference": false
     },
@@ -1211,9 +1187,10 @@
       "ram_gb": 900,
       "node_price_hr_usd": 16.36,
       "price_per_gpu_hr_usd": 4.09,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Atlanta, GA"
+        "US, Dallas, TX",
+        "US, Austin, TX"
       ],
       "is_reference": false
     },
@@ -1232,9 +1209,8 @@
       "ram_gb": 450,
       "node_price_hr_usd": 8.38,
       "price_per_gpu_hr_usd": 4.19,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "US, Atlanta, GA",
         "US, Austin, TX"
       ],
       "is_reference": false
@@ -1277,6 +1253,7 @@
       "price_per_gpu_hr_usd": 4.36,
       "in_stock": true,
       "live_regions": [
+        "US, Dallas, TX",
         "US, Austin, TX"
       ],
       "is_reference": false
@@ -1572,7 +1549,7 @@
       "ram_gb": 120,
       "node_price_hr_usd": 1.4,
       "price_per_gpu_hr_usd": 1.4,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "CA, Montreal"
       ],
@@ -1593,9 +1570,10 @@
       "ram_gb": 512,
       "node_price_hr_usd": 11.2,
       "price_per_gpu_hr_usd": 1.4,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Denver, CO"
+        "US, Denver, CO",
+        "US, Des Moines, IA"
       ],
       "is_reference": false
     },
@@ -1616,7 +1594,6 @@
       "price_per_gpu_hr_usd": 1.4,
       "in_stock": true,
       "live_regions": [
-        "US, Denver, CO",
         "US, Des Moines, IA"
       ],
       "is_reference": false
@@ -1636,9 +1613,10 @@
       "ram_gb": 64,
       "node_price_hr_usd": 1.4,
       "price_per_gpu_hr_usd": 1.4,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Denver, CO"
+        "US, Denver, CO",
+        "US, Wichita, KS"
       ],
       "is_reference": false
     },
@@ -1657,9 +1635,10 @@
       "ram_gb": 256,
       "node_price_hr_usd": 5.6,
       "price_per_gpu_hr_usd": 1.4,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Denver, CO"
+        "US, Denver, CO",
+        "US, Wichita, KS"
       ],
       "is_reference": false
     },
@@ -1680,8 +1659,8 @@
       "price_per_gpu_hr_usd": 1.43,
       "in_stock": true,
       "live_regions": [
-        "US, Denver, CO",
         "us-central-8",
+        "US, Denver, CO",
         "US, Des Moines, IA"
       ],
       "is_reference": false
@@ -1701,9 +1680,8 @@
       "ram_gb": 1500,
       "node_price_hr_usd": 11.44,
       "price_per_gpu_hr_usd": 1.43,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "us-central-8",
         "US, Denver, CO"
       ],
       "is_reference": false
@@ -1870,10 +1848,9 @@
       "ram_gb": 480,
       "node_price_hr_usd": 8.0,
       "price_per_gpu_hr_usd": 2.0,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "US, Sparks, NV",
-        "US, Fairview, OH"
+        "US, Culpeper, VA"
       ],
       "is_reference": false
     },
@@ -1892,9 +1869,8 @@
       "ram_gb": 960,
       "node_price_hr_usd": 16.0,
       "price_per_gpu_hr_usd": 2.0,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "US, Sparks, NV",
         "US, Culpeper, VA"
       ],
       "is_reference": false
@@ -2022,8 +1998,8 @@
       "price_per_gpu_hr_usd": 3.0,
       "in_stock": true,
       "live_regions": [
-        "US, Dulles, VA",
-        "US, Chicago, IL"
+        "US, Chicago, IL",
+        "US, Dulles, VA"
       ],
       "is_reference": false
     },
@@ -2368,7 +2344,7 @@
         "DE, Frankfurt",
         "US, Dulles, VA",
         "US, San Jose, Ca",
-        "JP, Tokyo"
+        "JP, Osaka"
       ],
       "is_reference": false
     },
@@ -2517,7 +2493,7 @@
       "ram_gb": 72,
       "node_price_hr_usd": 0.98,
       "price_per_gpu_hr_usd": 0.98,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
         "US, Des Moines, IA",
         "US, Kansas City, KS"
@@ -2539,9 +2515,10 @@
       "ram_gb": 288,
       "node_price_hr_usd": 3.92,
       "price_per_gpu_hr_usd": 0.98,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Kansas City, KS"
+        "US, Kansas City, KS",
+        "US, Kansas City, MO"
       ],
       "is_reference": false
     },
@@ -2582,10 +2559,10 @@
       "ram_gb": 256,
       "node_price_hr_usd": 1.96,
       "price_per_gpu_hr_usd": 0.98,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Des Moines, IA",
-        "US, Kansas City, KS"
+        "US, Kansas City, MO",
+        "US, Des Moines, IA"
       ],
       "is_reference": false
     },
@@ -2672,6 +2649,7 @@
       "price_per_gpu_hr_usd": 1.5,
       "in_stock": true,
       "live_regions": [
+        "US, Houston, TX",
         "US, Culpeper, VA"
       ],
       "is_reference": false
@@ -2693,6 +2671,7 @@
       "price_per_gpu_hr_usd": 1.5,
       "in_stock": true,
       "live_regions": [
+        "US, Houston, TX",
         "US, Culpeper, VA"
       ],
       "is_reference": false
@@ -2733,9 +2712,8 @@
       "ram_gb": 96,
       "node_price_hr_usd": 1.7,
       "price_per_gpu_hr_usd": 1.7,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "FR, Paris",
         "PL, Warsaw"
       ],
       "is_reference": false
@@ -2891,27 +2869,6 @@
       "is_reference": false
     },
     {
-      "provider_id": "phyntec",
-      "provider_name": "Phyntec",
-      "provider_url": "https://shadeform.ai",
-      "tier": "NeoCloud",
-      "instance_name": "RTX5090x8",
-      "gpu_key": "RTX5090",
-      "gpu_label": "NVIDIA RTX 5090 32GB",
-      "vram_gb": 32,
-      "num_gpus": 8,
-      "interconnect": "PCIE",
-      "vcpus": 64,
-      "ram_gb": 256,
-      "node_price_hr_usd": 5.6,
-      "price_per_gpu_hr_usd": 0.7,
-      "in_stock": false,
-      "live_regions": [
-        "US, Casper, WY"
-      ],
-      "is_reference": false
-    },
-    {
       "provider_id": "excesssupply",
       "provider_name": "ExcessSupply",
       "provider_url": "https://shadeform.ai",
@@ -2968,7 +2925,7 @@
       "ram_gb": 70,
       "node_price_hr_usd": 0.6,
       "price_per_gpu_hr_usd": 0.6,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
         "NO, Central"
       ],
@@ -3138,9 +3095,10 @@
       "ram_gb": 80,
       "node_price_hr_usd": 0.74,
       "price_per_gpu_hr_usd": 0.74,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Des Moines, IA"
+        "US, Des Moines, IA",
+        "US, Kansas City, KS"
       ],
       "is_reference": false
     },
@@ -3397,9 +3355,10 @@
       "ram_gb": 48,
       "node_price_hr_usd": 1.02,
       "price_per_gpu_hr_usd": 0.51,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Kansas City, KS"
+        "US, Des Moines, IA",
+        "US, Wichita, KS"
       ],
       "is_reference": false
     },
@@ -3550,8 +3509,9 @@
       "ram_gb": 96,
       "node_price_hr_usd": 1.06,
       "price_per_gpu_hr_usd": 0.53,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
+        "US, Kansas City, KS",
         "US, Des Moines, IA"
       ],
       "is_reference": false
@@ -3615,10 +3575,10 @@
       "ram_gb": 64,
       "node_price_hr_usd": 0.57,
       "price_per_gpu_hr_usd": 0.57,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
         "US, Des Moines, IA",
-        "US, Kansas City, KS"
+        "US, Wichita, KS"
       ],
       "is_reference": false
     },
@@ -3637,10 +3597,10 @@
       "ram_gb": 128,
       "node_price_hr_usd": 1.14,
       "price_per_gpu_hr_usd": 0.57,
-      "in_stock": true,
+      "in_stock": false,
       "live_regions": [
-        "US, Kansas City, KS",
-        "US, Des Moines, IA"
+        "US, Wichita, KS",
+        "US, Kansas City, KS"
       ],
       "is_reference": false
     },
@@ -3896,10 +3856,9 @@
       "ram_gb": 100,
       "node_price_hr_usd": 1.09,
       "price_per_gpu_hr_usd": 1.09,
-      "in_stock": false,
+      "in_stock": true,
       "live_regions": [
-        "IN, Mumbai",
-        "US, Chicago, IL"
+        "US, Dallas, TX"
       ],
       "is_reference": false
     },
