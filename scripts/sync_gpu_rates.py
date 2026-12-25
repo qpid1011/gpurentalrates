@@ -24,7 +24,23 @@ OUT_JSON = PUBLIC_DIR / "gpu_rates.json"
 HISTORY_DIR = PUBLIC_DIR / "history"
 
 SHADEFORM_API_URL = "https://api.shadeform.ai/v1/instances/types"
+RUNCRATE_API_URL = "https://www.runcrate.ai/gpus.json"
 _UA = "Mozilla/5.0 (compatible; GPURentalRatesBot/1.0; +https://gpurentalrates.com)"
+
+RUNCRATE_PRICING_SLUGS: dict[str, str] = {
+    "B300": "b300",
+    "B200": "b200",
+    "GH200": "gh200",
+    "H200": "h200",
+    "H100": "h100",
+    "A100_80G": "a100-80gb",
+    "A100": "a100-40gb",
+    "L40S": "l40s",
+    "RTX5090": "rtx-5090",
+    "RTX4090": "rtx-4090",
+    "RTX6000Ada": "rtx-6000-ada",
+    "A6000": "rtx-a6000",
+}
 
 CLOUD_META: dict[str, dict[str, str]] = {
     "lambdalabs": {"name": "Lambda", "url": "https://lambdalabs.com/service/gpu-cloud", "tier": "NeoCloud"},
@@ -117,6 +133,87 @@ def _atomic_write_json(path: Path, data: dict) -> None:
                 pass
 
 
+def _map_runcrate_gpu_key(gpu_name: str, vram_gb: object) -> str | None:
+    upper = gpu_name.upper()
+    if upper.startswith("B300"):
+        return "B300"
+    if upper.startswith("B200"):
+        return "B200"
+    if upper.startswith("GH200"):
+        return "GH200"
+    if upper.startswith("H200"):
+        return "H200"
+    if upper.startswith("H100"):
+        return "H100_nvl" if "NVL" in upper else "H100"
+    if upper.startswith("A100"):
+        return "A100_80G" if (vram_gb == 80 or "80GB" in upper) else "A100"
+    if upper.startswith("L40S"):
+        return "L40S"
+    if "5090" in upper:
+        return "RTX5090"
+    if "4090" in upper:
+        return "RTX4090"
+    if "6000 ADA" in upper:
+        return "RTX6000Ada"
+    if upper.startswith("A6000") or upper.startswith("RTX A6000"):
+        return "A6000"
+    return None
+
+
+def fetch_runcrate_offers() -> list[dict[str, object]]:
+    req = urllib.request.Request(RUNCRATE_API_URL, headers={"User-Agent": _UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=10.0) as resp:
+        raw = json.loads(resp.read(2_500_000).decode("utf-8", errors="replace"))
+
+    grouped: dict[tuple[str, int, float, str], list[str]] = {}
+    vram_map: dict[tuple[str, int, float, str], int] = {}
+    for item in raw.get("offers") or []:
+        gpu_name = str(item.get("gpu") or "").strip()
+        gpu_key = _map_runcrate_gpu_key(gpu_name, item.get("vram_gb"))
+        if not gpu_key or gpu_key not in TARGET_GPUS:
+            continue
+        num_gpus = max(1, int(item.get("gpu_count") or 1))
+        per_gpu = float(item.get("price_per_gpu_hour") or 0)
+        if per_gpu <= 0:
+            continue
+        per_gpu_usd = round(per_gpu, 2)
+        ff = str(item.get("form_factor") or "PCIe").upper()
+        ic = str(item.get("interconnect") or "").strip()
+        ic_label = f"{ff} + {ic}" if (ic and ic.upper() not in ff) else ff
+        key = (gpu_key, num_gpus, per_gpu_usd, ic_label)
+        reg = str(item.get("region") or "").strip()
+        regs = grouped.setdefault(key, [])
+        if reg and reg not in regs:
+            regs.append(reg)
+        vram_map[key] = int(item.get("vram_gb") or TARGET_GPUS[gpu_key]["vram_gb"])
+
+    out: list[dict[str, object]] = []
+    for (gpu_key, num_gpus, per_gpu_usd, ic_label), regs in grouped.items():
+        gmeta = TARGET_GPUS[gpu_key]
+        slug = RUNCRATE_PRICING_SLUGS.get(gpu_key)
+        provider_url = f"https://www.runcrate.ai/pricing/gpu/{slug}" if slug else "https://www.runcrate.ai/pricing"
+        out.append({
+            "provider_id": "runcrate",
+            "provider_name": "Runcrate",
+            "provider_url": provider_url,
+            "tier": "NeoCloud",
+            "instance_name": f"{num_gpus}x {gpu_key}",
+            "gpu_key": gpu_key,
+            "gpu_label": str(gmeta["label"]),
+            "vram_gb": vram_map[(gpu_key, num_gpus, per_gpu_usd, ic_label)],
+            "num_gpus": num_gpus,
+            "interconnect": ic_label,
+            "vcpus": 0,
+            "ram_gb": 0,
+            "node_price_hr_usd": round(per_gpu_usd * num_gpus, 2),
+            "price_per_gpu_hr_usd": per_gpu_usd,
+            "in_stock": True,
+            "live_regions": regs[:4],
+            "is_reference": False,
+        })
+    return out
+
+
 def sync_live_gpu_rates() -> dict:
     req = urllib.request.Request(SHADEFORM_API_URL, headers={"User-Agent": _UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=10.0) as resp:
@@ -171,6 +268,11 @@ def sync_live_gpu_rates() -> dict:
             "live_regions": live_regs[:4] if live_regs else all_regs[:2],
             "is_reference": False,
         })
+
+    try:
+        offers.extend(fetch_runcrate_offers())
+    except Exception:
+        pass
 
     offers.extend(HYPERSCALER_BENCHMARKS)
     offers.sort(key=lambda r: (int(TARGET_GPUS.get(str(r["gpu_key"]), {"rank": 99})["rank"]), float(r["price_per_gpu_hr_usd"])))
