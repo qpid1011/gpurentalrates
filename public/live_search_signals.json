@@ -1,19 +1,19 @@
 {
   "site": "GPURentalRates.com",
   "version": "5.5",
-  "updated_at_utc": "2026-12-25 22:52 UTC",
+  "updated_at_utc": "2026-12-26 05:50 UTC",
   "iso_week": "2026-W52",
   "gsc_auth_mode": "unconfigured",
   "adaptive_gate": {
     "gate_state": "CAUTIOUS_1_PER_WEEK",
     "sensor_mode": "baseline_pacer",
-    "indexed_count": 5,
+    "indexed_count": 6,
     "sitemap_urls_checked": 13,
-    "indexed_ratio": 0.385,
+    "indexed_ratio": 0.462,
     "weekly_cap": 1,
     "added_this_week": 1,
     "allowed_this_run": 0,
-    "days_since_last_promotion": 4
+    "days_since_last_promotion": 5
   },
   "dynamic_seeds_count": 26,
   "total_signals_collected": 185,
