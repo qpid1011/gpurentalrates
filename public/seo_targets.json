@@ -19,6 +19,12 @@
   },
   "observed_gsc_queries": [
     {
+      "query": "gpu rental prices",
+      "score": 1253,
+      "source": "google_us_autocomplete",
+      "seed": "gpu rental"
+    },
+    {
       "query": "gpu rental nvidia",
       "score": 1252,
       "source": "google_us_autocomplete",
@@ -31,16 +37,28 @@
       "seed": "cloud gpu"
     },
     {
+      "query": "h100 vs h200 gpu",
+      "score": 1252,
+      "source": "google_us_autocomplete",
+      "seed": "h100 vs h200"
+    },
+    {
       "query": "gpu rental rates",
       "score": 1251,
       "source": "google_us_autocomplete",
       "seed": "gpu rental"
     },
     {
-      "query": "cloud gpu providers",
+      "query": "cloud gpu pricing",
       "score": 1251,
       "source": "google_us_autocomplete",
       "seed": "cloud gpu"
+    },
+    {
+      "query": "h100 vs h200 price",
+      "score": 1251,
+      "source": "google_us_autocomplete",
+      "seed": "h100 vs h200"
     },
     {
       "query": "h200 vs b200 vs b300",
@@ -55,13 +73,13 @@
       "seed": "h100 vs a100"
     },
     {
-      "query": "gpu rental prices",
+      "query": "gpu rental price tracker",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "gpu rental"
     },
     {
-      "query": "cloud gpu pricing",
+      "query": "cloud gpu providers",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "cloud gpu"
@@ -121,6 +139,12 @@
       "seed": "rtx 6000 ada"
     },
     {
+      "query": "h100 vs h200 vs b200 vs b300",
+      "score": 1250,
+      "source": "google_us_autocomplete",
+      "seed": "h100 vs h200"
+    },
+    {
       "query": "h200 vs b200 price",
       "score": 1250,
       "source": "google_us_autocomplete",
@@ -139,34 +163,10 @@
       "seed": "rtx4090 gpu price"
     },
     {
-      "query": "h100 vs h200 price",
-      "score": 1201,
-      "source": "google_us_autocomplete",
-      "seed": "h100 vs h200"
-    },
-    {
       "query": "rtx 5090 cloud gpu",
       "score": 1200,
       "source": "google_us_autocomplete",
       "seed": "rtx 5090 cloud"
-    },
-    {
-      "query": "h100 vs h200 gpu",
-      "score": 1200,
-      "source": "google_us_autocomplete",
-      "seed": "h100 vs h200"
-    },
-    {
-      "query": "h200 rental price index",
-      "score": 1050,
-      "source": "google_us_autocomplete",
-      "seed": "h200 rental"
-    },
-    {
-      "query": "gpu rental price tracker",
-      "score": 950,
-      "source": "google_us_autocomplete",
-      "seed": "gpu rental"
     }
   ],
   "pages": [
@@ -320,6 +320,19 @@
       "default_hours": 168,
       "ref_label": "Hyperscaler Hopper vs Blackwell 8x Node List",
       "interconnect_faq": "Compare H200 SXM5 (141 GB, 4.8 TB/s, 900 GB/s NVLink 4) against B200 SXM6 (192 GB, 8.0 TB/s, 1.8 TB/s NVLink 5, native FP4): choose H200 for broad availability and lower hourly node spend, or B200 for frontier MoE training and FP4 reasoning."
+    },
+    {
+      "slug": "b200-vs-b300-rental-rates",
+      "gpu_keys": [
+        "B200",
+        "B300"
+      ],
+      "target_query": "NVIDIA B200 vs B300 Blackwell Ultra Cloud Rental Rates",
+      "short_label": "B200 192GB vs B300 288GB",
+      "default_gpu_count": 8,
+      "default_hours": 168,
+      "ref_label": "Tier-1 Hyperscaler Blackwell 8x Node List",
+      "interconnect_faq": "B200 SXM6 (192 GB HBM3e) provides the lowest Blackwell hourly entry point, while B300 Blackwell Ultra (288 GB HBM3e, 2.3 TB per 8x node) eliminates multi-node pipeline parallelism for 405B\u20131T+ parameter MoE models."
     }
   ],
   "auto_promotions": [
@@ -376,30 +389,39 @@
       "trigger_score": 1251,
       "trigger_source": "google_us_autocomplete",
       "live_offers_verified": 20
+    },
+    {
+      "slug": "b200-vs-b300-rental-rates",
+      "iso_week": "2026-W53",
+      "promoted_at_utc": "2026-12-28 06:26 UTC",
+      "trigger_query": "h200 vs b200 vs b300",
+      "trigger_score": 1251,
+      "trigger_source": "google_us_autocomplete",
+      "live_offers_verified": 14
     }
   ],
   "queries_by_slug": {
     "h100-rental-rates": [
+      "h100 vs h200 gpu",
+      "h100 vs h200 price",
       "h100 vs a100 gpu",
       "h100 rental price",
-      "h100 vs a100 vs v100",
-      "h100 vs h200 price",
-      "h100 vs h200 gpu",
-      "h100 vs h200 vs b200 vs b300"
+      "h100 vs h200 vs b200 vs b300",
+      "h100 vs a100 vs v100"
     ],
     "h200-rental-rates": [
+      "h100 vs h200 gpu",
+      "h100 vs h200 price",
       "h200 vs b200 vs b300",
       "h200 rental price",
-      "h200 vs b200 price",
-      "h100 vs h200 price",
-      "h100 vs h200 gpu",
-      "h200 rental price index"
+      "h100 vs h200 vs b200 vs b300",
+      "h200 vs b200 price"
     ],
     "b200-rental-rates": [
       "h200 vs b200 vs b300",
       "b200 gpu price",
-      "h200 vs b200 price",
       "h100 vs h200 vs b200 vs b300",
+      "h200 vs b200 price",
       "h200 vs b200 performance",
       "h200 vs b200 gpu"
     ],
@@ -422,7 +444,8 @@
     "b300-rental-rates": [
       "h200 vs b200 vs b300",
       "b300 gpu price",
-      "h100 vs h200 vs b200 vs b300"
+      "h100 vs h200 vs b200 vs b300",
+      "b300 gpu vs h200"
     ],
     "l40s-rental-rates": [
       "l40s gpu price",
@@ -447,28 +470,36 @@
       "rtx 6000 ada vs rtx 5090"
     ],
     "h100-vs-h200-rental-rates": [
+      "h100 vs h200 gpu",
+      "h100 vs h200 price",
       "h200 vs b200 vs b300",
       "h100 vs a100 gpu",
       "h100 rental price",
-      "h200 rental price",
-      "h200 vs b200 price",
-      "h100 vs a100 vs v100"
+      "h200 rental price"
     ],
     "h100-vs-a100-rental-rates": [
+      "h100 vs h200 gpu",
+      "h100 vs h200 price",
       "h100 vs a100 gpu",
       "h100 rental price",
       "a100 rental price",
-      "h100 vs a100 vs v100",
-      "h100 vs h200 price",
-      "h100 vs h200 gpu"
+      "h100 vs h200 vs b200 vs b300"
     ],
     "h200-vs-b200-rental-rates": [
+      "h100 vs h200 gpu",
+      "h100 vs h200 price",
       "h200 vs b200 vs b300",
       "h200 rental price",
       "b200 gpu price",
+      "h100 vs h200 vs b200 vs b300"
+    ],
+    "b200-vs-b300-rental-rates": [
+      "h200 vs b200 vs b300",
+      "b200 gpu price",
+      "b300 gpu price",
+      "h100 vs h200 vs b200 vs b300",
       "h200 vs b200 price",
-      "h100 vs h200 price",
-      "h100 vs h200 gpu"
+      "h200 vs b200 performance"
     ]
   }
 }
