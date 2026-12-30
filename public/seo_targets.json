@@ -20,12 +20,6 @@
   "observed_gsc_queries": [
     {
       "query": "gpu rental prices",
-      "score": 1253,
-      "source": "google_us_autocomplete",
-      "seed": "gpu rental"
-    },
-    {
-      "query": "gpu rental rates",
       "score": 1252,
       "source": "google_us_autocomplete",
       "seed": "gpu rental"
@@ -43,7 +37,7 @@
       "seed": "h100 vs h200"
     },
     {
-      "query": "gpu rental nvidia",
+      "query": "gpu rental rates",
       "score": 1251,
       "source": "google_us_autocomplete",
       "seed": "gpu rental"
@@ -155,6 +149,12 @@
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "h100 vs a100"
+    },
+    {
+      "query": "rtx 4090 gpu price",
+      "score": 1250,
+      "source": "google_us_autocomplete",
+      "seed": "rtx4090 gpu price"
     },
     {
       "query": "h200 vs b200 price",
@@ -438,8 +438,8 @@
       "rtx 5090 cloud gpu",
       "rtx 4090 cloud gpu",
       "rtx 6000 ada price",
-      "rtx 6000 ada vs rtx 5090",
-      "rtx 6000 ada vs rtx 4090"
+      "rtx 4090 gpu price",
+      "rtx 6000 ada vs rtx 5090"
     ],
     "b300-rental-rates": [
       "b300 gpu price",
@@ -459,16 +459,16 @@
       "rtx 5090 cloud gpu",
       "rtx 4090 cloud gpu",
       "rtx 6000 ada price",
-      "rtx 6000 ada vs rtx 5090",
-      "rtx 6000 ada vs rtx 4090"
+      "rtx 4090 gpu price",
+      "rtx 6000 ada vs rtx 5090"
     ],
     "rtx-4090-rental-rates": [
       "rtx 5090 cloud gaming",
       "rtx 5090 cloud gpu",
       "rtx 4090 cloud gpu",
       "rtx 6000 ada price",
-      "rtx 6000 ada vs rtx 5090",
-      "rtx 6000 ada vs rtx 4090"
+      "rtx 4090 gpu price",
+      "rtx 6000 ada vs rtx 5090"
     ],
     "h100-vs-h200-rental-rates": [
       "h100 vs h200 gpu",
