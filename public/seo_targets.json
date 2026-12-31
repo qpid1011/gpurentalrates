@@ -127,12 +127,6 @@
       "seed": "h100 vs h200"
     },
     {
-      "query": "rtx 6000 ada price",
-      "score": 1151,
-      "source": "google_us_autocomplete",
-      "seed": "rtx 6000 ada"
-    },
-    {
       "query": "h200 vs b200 price",
       "score": 1150,
       "source": "google_us_autocomplete",
@@ -143,6 +137,12 @@
       "score": 1150,
       "source": "google_us_autocomplete",
       "seed": "h100 vs a100"
+    },
+    {
+      "query": "rtx 6000 ada price",
+      "score": 1101,
+      "source": "google_us_autocomplete",
+      "seed": "rtx 6000 ada"
     },
     {
       "query": "h200 rental price index",

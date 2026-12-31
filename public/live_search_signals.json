@@ -1,7 +1,7 @@
 {
   "site": "GPURentalRates.com",
   "version": "5.5",
-  "updated_at_utc": "2026-12-31 06:17 UTC",
+  "updated_at_utc": "2026-12-31 19:49 UTC",
   "iso_week": "2026-W53",
   "gsc_auth_mode": "unconfigured",
   "adaptive_gate": {
@@ -38,7 +38,7 @@
     {
       "slug": "rtx-6000-ada-rental-rates",
       "live_offers": 9,
-      "rank_score": 1151,
+      "rank_score": 1101,
       "trigger_query": "rtx 6000 ada price",
       "trigger_source": "google_us_autocomplete"
     },
@@ -260,12 +260,6 @@
       "seed": "h100 vs h200"
     },
     {
-      "query": "rtx 6000 ada price",
-      "score": 1151,
-      "source": "google_us_autocomplete",
-      "seed": "rtx 6000 ada"
-    },
-    {
       "query": "h200 vs b200 price",
       "score": 1150,
       "source": "google_us_autocomplete",
@@ -276,6 +270,12 @@
       "score": 1150,
       "source": "google_us_autocomplete",
       "seed": "h100 vs a100"
+    },
+    {
+      "query": "rtx 6000 ada price",
+      "score": 1101,
+      "source": "google_us_autocomplete",
+      "seed": "rtx 6000 ada"
     },
     {
       "query": "h200 rental price index",
